@@ -10,16 +10,18 @@ from xml.etree.ElementTree import ParseError
 from defusedxml.common import DefusedXmlException
 
 from oms_lab.normalize import load_manifest_by_name, normalize_xml
+from oms_lab.pack import work_pack_class
 from oms_lab.qc import check_boxes, check_poses
 
 
 PACK_MANIFEST = "qc/pack_manifest.jsonl"
-SUBMISSION_CONTRACT_VERSION = 3
+SUBMISSION_CONTRACT_VERSION = 4
 QC_FORM = "qc/qc_form.csv"
+REVIEW_LOG = "qc/review_log.csv"
 AFTER_OMS = "exports/after/oms.xml"
 AFTER_POSE = "exports/after/pose.xml"
 EXPORTS = (AFTER_OMS, AFTER_POSE, "exports/before/oms.xml", "exports/before/pose.xml")
-REQUIRED_FILES = (*EXPORTS, PACK_MANIFEST, QC_FORM, "qc/review_log.csv", "TEAM.md", "report/team/group_report.md")
+REQUIRED_FILES = (*EXPORTS, PACK_MANIFEST, QC_FORM, REVIEW_LOG, "TEAM.md", "report/team/group_report.md")
 INDIVIDUAL_REPORT = re.compile(r"report/team/[A-Za-z0-9]+_[A-Za-z0-9]+(?:_[A-Za-z0-9]+)*\.md")
 
 
@@ -52,20 +54,43 @@ def _check_reports(root: Path) -> None:
             raise ValueError(f"empty individual report: {path.name}")
 
 
-def _check_qc_form(path: Path) -> None:
+def _read_csv(root: Path, name: str, columns: tuple[str, ...]) -> list[dict[str, str]]:
     try:
-        with path.open(encoding="utf-8-sig", newline="") as stream:
-            rows = list(csv.DictReader(stream, strict=True))
-    except csv.Error as exc:
-        raise ValueError(f"{QC_FORM}: {exc}") from exc
-    if len(rows) != 8 or {row.get("item") for row in rows} != set(map(str, range(1, 9))):
+        with (root / name).open(encoding="utf-8-sig", newline="") as stream:
+            header = stream.readline()
+            stream.seek(0)
+            delimiter = ";" if ";" in header else ","
+            reader = csv.DictReader(stream, delimiter=delimiter, strict=True)
+            if tuple(reader.fieldnames or ()) != columns:
+                raise ValueError(f"{name}: expected header {','.join(columns)}")
+            rows = []
+            for row in reader:
+                if None in row or any(value is None for value in row.values()):
+                    raise ValueError(f"{name}: wrong number of columns at line {reader.line_num}")
+                rows.append({key: value.strip() for key, value in row.items()})
+    except (csv.Error, UnicodeError) as exc:
+        raise ValueError(f"{name}: save as UTF-8 CSV with comma or semicolon separators ({exc})") from exc
+    return rows
+
+
+def _check_qc_form(root: Path) -> None:
+    rows = _read_csv(root, QC_FORM, ("item", "question", "answer", "evidence", "reviewer"))
+    if len(rows) != 8 or {row["item"] for row in rows} != set(map(str, range(1, 9))):
         raise ValueError(f"{QC_FORM}: fill all 8 QC items exactly once")
     for row in rows:
-        answer = (row.get("answer") or "").strip().casefold()
-        if answer not in {"yes", "no", "n/a"} or not all(
-            (row.get(key) or "").strip() for key in ("evidence", "reviewer")
-        ):
+        if row["answer"].casefold() not in {"yes", "no", "n/a"} or not (row["evidence"] and row["reviewer"]):
             raise ValueError(f"{QC_FORM}: item {row['item']} needs yes/no/N/A, evidence and reviewer")
+
+
+def _check_review_log(root: Path, image_names: set[str]) -> None:
+    rows = _read_csv(root, REVIEW_LOG, ("image", "issue", "status", "reason", "reviewer"))
+    for number, row in enumerate(rows, start=2):
+        if row["image"] not in image_names:
+            raise ValueError(f"{REVIEW_LOG}: row {number} needs the original filename from the class pack")
+        if row["status"].casefold() not in {"open", "confirmed", "ignored", "fixed"}:
+            raise ValueError(f"{REVIEW_LOG}: row {number} needs status open, confirmed, ignored or fixed")
+        if not all(row[key] for key in ("issue", "reason", "reviewer")):
+            raise ValueError(f"{REVIEW_LOG}: row {number} needs issue, reason and reviewer")
 
 
 def _load_export(root: Path, name: str, manifest: dict, *, pose: bool) -> dict:
@@ -79,7 +104,10 @@ def _load_export(root: Path, name: str, manifest: dict, *, pose: bool) -> dict:
     missing = manifest.keys() - set(names)
     unexpected = set(names) - manifest.keys()
     if missing or unexpected:
-        raise ValueError(f"{name}: missing={sorted(missing)}, unexpected={sorted(unexpected)}")
+        raise ValueError(
+            f"{name}: image names do not match this pack. missing={sorted(missing)}, "
+            f"unexpected={sorted(unexpected)}. Export from the task with the original JPEG names."
+        )
     if pose and (payload["boxes"] or not payload["poses"]):
         raise ValueError(f"{name}: contains boxes or no skeleton")
     if not pose and payload["poses"]:
@@ -103,12 +131,17 @@ def validate_submission(
         if submitted != expected:
             raise ValueError(f"{PACK_MANIFEST} does not match the selected class pack")
     manifest = load_manifest_by_name(manifest_path)
+    try:
+        work_pack_class(set(manifest))
+    except ValueError as exc:
+        raise ValueError(f"{PACK_MANIFEST}: {exc}. Install the current class pack.") from exc
     pose_manifest = {name: row for name, row in manifest.items() if row["pose_required"] is True}
     if len(manifest) != 20 or len(pose_manifest) != 8 or any(row["split"] != "work" for row in manifest.values()):
         raise ValueError(f"{PACK_MANIFEST}: expected 20 work images, including 8 pose images")
 
     _check_reports(root)
-    _check_qc_form(root / QC_FORM)
+    _check_qc_form(root)
+    _check_review_log(root, set(manifest))
 
     final_boxes = []
     for name in EXPORTS:

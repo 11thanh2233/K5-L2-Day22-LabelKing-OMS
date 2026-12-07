@@ -7,7 +7,7 @@ Các mốc tính từ lúc nhóm bắt đầu làm bài. Xem [trình tự thao t
 - **Mục tiêu** · Thống nhất seat map, nhãn và trường hợp cần review.
 - **Cần làm** · Fork, tạo môi trường, cài đúng gói ca và tạo hai task CVAT. Gán thử 4 ảnh calibration.
 - **Sản phẩm** · Task OMS có prelabel; task Pose có 8 ảnh đúng phạm vi.
-- **Tự kiểm** · Chạy preflight, mở `w11` để kiểm prelabel và thử quyền sửa bằng tài khoản thành viên.
+- **Tự kiểm** · Chạy preflight, kiểm tiền tố ảnh đúng ca, mở ảnh số 11 để kiểm prelabel và thử quyền sửa job, quyền export task.
 
 ## CP2 — Gán lần đầu, 45–150 phút
 

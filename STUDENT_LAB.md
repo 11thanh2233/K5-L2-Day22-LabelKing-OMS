@@ -8,12 +8,12 @@ Một thành viên [fork repo đề](https://github.com/VinUni-AI20k/K5-L23-Day2
 
 ## Việc cần nộp
 
-Nộp XML nhãn của 20 ảnh bài làm `d22_w01`–`d22_w20`. Giữ JPEG, demo và calibration ngoài bài nộp.
+Nộp XML nhãn của 20 ảnh bài làm. Ca sáng có tên ảnh `d22_wa01.jpg`–`d22_wa20.jpg`, ca chiều dùng `d22_wb01.jpg`–`d22_wb20.jpg`. Giữ JPEG, demo và calibration ngoài bài nộp.
 
 1. `exports/before/oms.xml` và `exports/before/pose.xml` — export sau lần gán đầu, trước khi reviewer sửa.
 2. `exports/after/oms.xml` và `exports/after/pose.xml` — export sau khi đã sửa theo review.
 3. `qc/qc_form.csv` — 8 câu QC 4, người kiểm, bằng chứng. Mẫu: `data/templates/qc_form.csv`.
-4. `qc/review_log.csv` — từng issue: mở, xác nhận, bỏ qua (có lý do), hoặc đã sửa.
+4. `qc/review_log.csv` — từng vấn đề, người kiểm, lý do và trạng thái theo [hướng dẫn nộp](SUBMISSION.md#tệp-cần-có-trong-fork).
 5. `report/team/group_report.md` — 3 đến 5 trang gồm seat map, ca khó, before/after, quyết định Release/Hold/Rework và lệnh chạy lại.
 6. `TEAM.md`, báo cáo từng thành viên và `qc/pack_manifest.jsonl`. Xem [cây bài nộp](SUBMISSION.md#tệp-cần-có-trong-fork).
 
@@ -29,19 +29,21 @@ Ca sáng dùng `class-a-student.zip`, ca chiều dùng `class-b-student.zip`. Gi
 python -m oms_lab install-pack --pack "../class-a-student"
 ```
 
-Lệnh kiểm SHA-256 của 20 ảnh, giữ manifest demo/calibration và tạo `work/images.jsonl` cho checker. Có thể chạy lại với cùng gói. Giữ nguyên `qc/pack_manifest.jsonl` để Coach chọn đúng bộ khi chấm.
+Lệnh kiểm SHA-256 của 20 ảnh, giữ manifest demo/calibration và tạo `work/images.jsonl` cho checker. Có thể chạy lại với cùng gói. Giữ nguyên tên JPEG và `qc/pack_manifest.jsonl` để checker đối chiếu bốn XML với bộ được phát. Nếu đã cài gói cũ có tên `d22_w01.jpg`, dùng clone sạch và nhận lại gói từ Coach trước khi tạo task.
 
 Các trường `pose_required` và `prelabel` trong manifest cho biết mỗi ảnh cần làm gì.
 
 Seat map: `config/seat_maps/zoe_rear.json`.
 
-| File | Việc |
+Ví dụ, mã ảnh `w01` là `d22_wa01.jpg` cho ca sáng và `d22_wb01.jpg` cho ca chiều.
+
+| Mã ảnh | Việc |
 |---|---|
 | `d22_c01`–`d22_c04` | Calibration, cả nhóm, không nộp |
-| `d22_w01`, `d22_w03`, `d22_w04`, `d22_w05`, `d22_w08`, `d22_w09` | Ảnh trống (`prelabel=none`). Vẽ OMS và pose. |
-| `d22_w02`, `d22_w06`, `d22_w07`, `d22_w10` | Ảnh trống. Chỉ OMS, không pose. |
-| `d22_w11`, `d22_w12`, `d22_w14`–`d22_w19` | Sửa box trong `work_noisy.xml`. Không pose. |
-| `d22_w13`, `d22_w20` | Sửa box trong `work_noisy.xml`, rồi gán pose. |
+| `w01`, `w03`, `w04`, `w05`, `w08`, `w09` | Ảnh trống (`prelabel=none`). Vẽ OMS và pose. |
+| `w02`, `w06`, `w07`, `w10` | Ảnh trống. Chỉ OMS, không pose. |
+| `w11`, `w12`, `w14`–`w19` | Sửa box trong `work_noisy.xml`. Không pose. |
+| `w13`, `w20` | Sửa box trong `work_noisy.xml`, rồi gán pose. |
 
 `w08`, `w11`, `w13`, `w15`, `w17` có người thứ hai gán lại từ ảnh, không mở XML của người thứ nhất cho đến khi cả hai đã export. Reviewer đối chiếu hai bản, chốt vào `exports/after`, ghi bất đồng vào `review_log.csv`.
 Gán pose độc lập lần hai trên `w08`, `w13` và `w20`.
@@ -60,12 +62,12 @@ Prelabel cố ý có lỗi. Sửa theo ảnh và guideline, không nộp lại n
 
 ## Tạo task CVAT
 
-1. Dùng CVAT do lớp cấp. Tạo hai task ảnh riêng cho nhóm, chẳng hạn `Nhom01-OMS` và `Nhom01-Pose`. Chọn trực tiếp các JPEG gốc từ gói đã cài và giữ nguyên kích thước ảnh. Task OMS lấy 20 ảnh bài làm. Task Pose lấy 8 ảnh tại mục [Pose](#pose).
+1. Dùng CVAT do lớp cấp. Thành viên có quyền tạo task hoặc Coach tạo hai task ảnh riêng cho nhóm, chẳng hạn `class-a-Nhom01-OMS` và `class-a-Nhom01-Pose`. Ca chiều thay bằng `class-b`. Chọn các JPEG gốc từ gói đã cài, giữ nguyên tên và kích thước. Task OMS lấy 20 ảnh bài làm. Task Pose lấy 8 ảnh tại mục [Pose](#pose).
 2. Ở task OMS, mở **Labels → Raw**, dán nội dung [cvat_oms_labels.json](config/cvat_oms_labels.json) rồi chọn **Done**. Làm tương tự với [cvat_pose_labels.json](config/cvat_pose_labels.json) cho task Pose. Thực hiện trước khi tạo task.
 3. Tại task OMS, dùng **Actions → Upload annotations** với định dạng **CVAT 1.1** và tệp `data/prelabels/work_noisy.xml`. Mở một ảnh trong nhóm `w11`–`w20` để xác nhận box và thuộc tính hiện đúng trước khi gán tiếp. Task Pose bắt đầu với ảnh trống.
 4. Gán bằng **Shape**. Sau lần gán đầu và sau khi review, lưu rồi chọn **Actions → Export task dataset → CVAT for images 1.1**. Tắt **Save images** nếu hiện tùy chọn. Lấy `annotations.xml` từ ZIP và lưu đúng tên `oms.xml` hoặc `pose.xml` trong `exports/before/` hoặc `exports/after/`. [Hướng dẫn export của CVAT](https://docs.cvat.ai/docs/dataset_management/export-datasets/)
 
-Trong task chính, mỗi người chỉ chỉnh ảnh được phân công. Gán độc lập trong task riêng và giữ hai bản để reviewer đối chiếu. Thử quyền mở và sửa task với tài khoản thành viên ngay khi bắt đầu.
+Nếu workspace dùng CVAT Organization, Coach hoặc người có quyền quản lý giao job theo phạm vi ảnh. Thành viên có vai trò Worker mở job được giao trên trang **Jobs**. Trước khi chia việc, thử quyền sửa bằng tài khoản thành viên và quyền xuất ở cấp task bằng tài khoản trưởng nhóm hoặc Coach. Gán độc lập trong task riêng và giữ hai bản cho reviewer. [Vai trò trong CVAT](https://docs.cvat.ai/docs/account_management/user-roles/)
 
 ## Checkpoint
 

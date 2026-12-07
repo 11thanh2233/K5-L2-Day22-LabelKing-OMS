@@ -17,7 +17,7 @@ Plan gốc: 60 ảnh OMS + 18 pose, hoàn thiện trong 24 giờ. Buổi này th
 | Gán độc lập lần 2 | 5 OMS và 3 pose | OMS gồm `w08`, `w11`, `w13`, `w15`, `w17`. Pose gồm `w08`, `w13`, `w20`. |
 | Hai lớp | 2 bộ, không giao ảnh | `class-a` và `class-b`. Gói gửi sinh viên không có gold |
 
-Các mốc 3–4 giờ giả định nhóm gán OMS, pose và lượt gán độc lập song song. Hai ca nhận ảnh khác nhau với cùng cách đặt tên file.
+Các mốc 3–4 giờ giả định nhóm gán OMS, pose và lượt gán độc lập song song. Hai ca dùng cùng thứ tự công việc, nhưng JPEG mang mã ca trong tên để nhận diện đúng bộ khi xuất XML.
 
 ## Dữ liệu
 

@@ -11,7 +11,7 @@ def make_pack(pack: Path, marker: str) -> None:
         (data / name).mkdir(parents=True)
     rows = []
     for index in range(1, 21):
-        name = f"d22_w{index:02}.jpg"
+        name = f"d22_w{marker}{index:02}.jpg"
         content = f"{marker}-{index}".encode()
         (data / "images" / name).write_bytes(content)
         rows.append({
@@ -22,7 +22,7 @@ def make_pack(pack: Path, marker: str) -> None:
     (data / "manifests/images.jsonl").write_text(
         "".join(json.dumps(row) + "\n" for row in rows), encoding="utf-8",
     )
-    images = "".join(f'<image name="d22_w{i:02}.jpg"/>' for i in range(11, 21))
+    images = "".join(f'<image name="d22_w{marker}{i:02}.jpg"/>' for i in range(11, 21))
     (data / "prelabels/work_noisy.xml").write_text(
         f"<annotations>{images}</annotations>", encoding="utf-8",
     )
@@ -47,19 +47,19 @@ def test_install_pack_can_repeat_but_cannot_replace_another_pack(tmp_path, monke
     assert base.read_text(encoding="utf-8") == '{"split":"demo"}\n'
     assert main(["install-pack", "--pack", str(other)]) == 2
     assert Path("work/images.jsonl").read_bytes() == merged
-    assert Path("data/images/d22_w01.jpg").read_bytes() == b"a-1"
+    assert Path("data/images/d22_wa01.jpg").read_bytes() == b"a-1"
 
 
 def test_install_rejects_damaged_image_before_copy(tmp_path, monkeypatch):
     pack = tmp_path / "pack"
     make_pack(pack, "a")
-    (pack / "data/images/d22_w20.jpg").write_bytes(b"wrong")
+    (pack / "data/images/d22_wa20.jpg").write_bytes(b"wrong")
     monkeypatch.chdir(tmp_path)
     base = Path("data/manifests/images.jsonl")
     base.parent.mkdir(parents=True)
     base.write_text('{"split":"demo"}\n', encoding="utf-8")
     assert main(["install-pack", "--pack", str(pack)]) == 2
-    assert not Path("data/images/d22_w01.jpg").exists()
+    assert not Path("data/images/d22_wa01.jpg").exists()
     assert not Path("qc/pack_manifest.jsonl").exists()
 
 

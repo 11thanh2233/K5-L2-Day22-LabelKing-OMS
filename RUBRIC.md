@@ -21,13 +21,13 @@ Hồ sơ có kích thước ảnh trong XML lệch manifest cần xuất lại t
 
 Trong báo cáo, nhóm đề xuất quyết định dựa trên ảnh, hai bản gán độc lập, phiếu QC và review log. Dùng số `ERROR` của checker để tìm lỗi định dạng và schema cần sửa.
 
-Coach tính `n_bad/n` bằng cách đối chiếu bản OMS cuối với gold riêng của từng ca. Quyết định tự động cho box áp dụng các ngưỡng sau. Coach xem thêm bằng chứng QC và pose để hoàn tất đánh giá bàn giao.
+Coach tính `n_bad/n` bằng cách đối chiếu bản OMS cuối với gold riêng của từng ca. Trường `decision` trong kết quả chấm tự động áp dụng cho box.
 
-- **Release** khi tỷ lệ lỗi box ≤ 5%, các thuộc tính được chấm đạt ≥ 98% và đủ các điều kiện review.
-- **Hold** khi tỷ lệ lỗi trên 5% đến 10%, một thuộc tính được chấm dưới 98% hoặc thiếu bằng chứng.
 - **Rework** khi tỷ lệ lỗi trên 10%, có từ 3 đơn vị cùng kiểu lỗi hoặc trẻ trong gold bị bỏ sót hay gán sai thành người lớn hoặc lớp khác.
+- **Hold** khi chưa đến mức Rework và tỷ lệ lỗi trên 5% đến 10% hoặc một thuộc tính được chấm dưới 98%.
+- **Release** khi chưa đến mức Rework, tỷ lệ lỗi box ≤ 5% và các thuộc tính được chấm đạt ≥ 98%.
 
-Kết quả tự động áp dụng cho box. Coach chấm C1, C3, C4 và C5 dựa trên hồ sơ của nhóm. Nếu một người trong ảnh pose chưa đủ scope, ghi nguyên nhân và bằng chứng để Coach đối chiếu.
+Coach chấm C1, C3, C4 và C5 từ hồ sơ của nhóm. Khi duyệt bàn giao, Coach kiểm nội dung phiếu QC, review log và pose. Dù box đạt Release, hồ sơ thiếu bằng chứng vẫn cần Hold cho tới khi nhóm bổ sung. Nếu một người trong ảnh pose chưa đủ scope, ghi nguyên nhân và bằng chứng để Coach đối chiếu.
 
 ## Bonus
 

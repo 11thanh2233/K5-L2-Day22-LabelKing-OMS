@@ -9,27 +9,36 @@ from pathlib import Path
 from oms_lab.xmlio import parse_cvat_images
 
 
+def work_image_name(class_name: str, index: int) -> str:
+    return f"d22_w{class_name[-1]}{index:02}.jpg"
+
+
+def work_pack_class(names: set[str]) -> str:
+    for class_name in ("class-a", "class-b"):
+        if names == {work_image_name(class_name, index) for index in range(1, 21)}:
+            return class_name
+    raise ValueError("expected one complete class pack: d22_wa01.jpg through d22_wa20.jpg or d22_wb01.jpg through d22_wb20.jpg")
+
+
 def install_pack(pack: Path) -> None:
     data = pack / "data"
     manifest = (data / "manifests/images.jsonl").read_bytes()
     manifest_lines = manifest.decode("utf-8-sig").splitlines()
     rows = [json.loads(line) for line in manifest_lines if line.strip()]
-    names = {f"d22_w{index:02}.jpg" for index in range(1, 21)}
-    if len(rows) != len(names) or {row["file_name"] for row in rows} != names:
-        raise ValueError("pack must contain exactly d22_w01.jpg through d22_w20.jpg")
-    if len({row["image_uid"] for row in rows}) != 20 or any(row["split"] != "work" for row in rows):
+    class_name = work_pack_class({row["file_name"] for row in rows})
+    if len(rows) != 20 or len({row["image_uid"] for row in rows}) != 20 or any(row["split"] != "work" for row in rows):
         raise ValueError("pack must contain 20 distinct work images")
     if sum(row["pose_required"] is True for row in rows) != 8:
         raise ValueError("pack must list 8 pose images")
     prelabel = data / "prelabels/work_noisy.xml"
-    expected_noisy = {f"d22_w{index:02}.jpg" for index in range(11, 21)}
+    expected_noisy = {work_image_name(class_name, index) for index in range(11, 21)}
     prelabel_names = [row["name"] for row in parse_cvat_images(prelabel)["images"]]
     if (
         len(prelabel_names) != 10
         or set(prelabel_names) != expected_noisy
         or {row["file_name"] for row in rows if row["prelabel"] == "noisy"} != expected_noisy
     ):
-        raise ValueError("pack prelabels must cover d22_w11.jpg through d22_w20.jpg")
+        raise ValueError(f"pack prelabels must cover images 11 through 20 of {class_name}")
     files = {}
     for row in rows:
         name = row["file_name"]
