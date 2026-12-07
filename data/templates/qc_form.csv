@@ -1,0 +1,9 @@
+item,question,answer,evidence,reviewer
+1,Mọi person kể cả trẻ đã có box?,yes/no/NA,,
+2,Mọi child_seat kể cả ghế trống đã có box?,yes/no/NA,,
+3,Seat đúng seat map và trùng ghế có lý do?,yes/no/NA,,
+4,Age có căn cứ và ca nghi trẻ đã can_review?,yes/no/NA,,
+5,Belt khớp bằng chứng nhìn thấy?,yes/no/NA,,
+6,Item đủ cỡ và không phải bộ phận xe?,yes/no/NA,,
+7,Box ôm phần nhìn thấy và occluded đúng?,yes/no/NA,,
+8,Đã lưu và export XML đủ thuộc tính?,yes/no/NA,,
