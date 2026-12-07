@@ -1,6 +1,6 @@
 # Day 22 — Bài lab OMS
 
-Nhóm 4–5 người. Thời gian làm: 3–4 giờ. Không chấm bằng số dòng cảnh báo của script. Script chỉ chỉ chỗ cần mở ảnh.
+Nhóm 4–5 người. Thời gian làm bài 3–4 giờ. Checker báo các vị trí cần xem lại và các lỗi định dạng.
 
 ## Bước 0 — Fork và clone
 
@@ -8,7 +8,7 @@ Một thành viên [fork repo đề](https://github.com/VinUni-AI20k/K5-L23-Day2
 
 ## Việc cần nộp
 
-Chỉ nộp 20 ảnh bài làm `d22_w01`–`d22_w20`. Không nộp demo, không nộp calibration, không nộp ảnh, không nộp gold.
+Nộp XML nhãn của 20 ảnh bài làm `d22_w01`–`d22_w20`. Giữ JPEG, demo và calibration ngoài bài nộp.
 
 1. `exports/before/oms.xml` và `exports/before/pose.xml` — export sau lần gán đầu, trước khi reviewer sửa.
 2. `exports/after/oms.xml` và `exports/after/pose.xml` — export sau khi đã sửa theo review.
@@ -60,19 +60,14 @@ Prelabel cố ý có lỗi. Sửa theo ảnh và guideline, không nộp lại n
 
 1. Dùng CVAT do lớp cấp. Tạo hai task ảnh riêng cho nhóm, chẳng hạn `Nhom01-OMS` và `Nhom01-Pose`. Chọn trực tiếp các tệp JPEG cần dùng khi tạo task. Task OMS lấy 20 ảnh bài làm. Task Pose lấy 8 ảnh tại mục [Pose](#pose).
 2. Ở task OMS, mở **Labels → Raw**, dán nội dung [cvat_oms_labels.json](config/cvat_oms_labels.json) rồi chọn **Done**. Làm tương tự với [cvat_pose_labels.json](config/cvat_pose_labels.json) cho task Pose. Thực hiện trước khi tạo task.
-3. Tại task OMS, dùng **Actions → Upload annotations** với định dạng **CVAT for images 1.1** và tệp `data/prelabels/work_noisy.xml`. Mở một ảnh trong nhóm `w11`–`w20` để xác nhận box và thuộc tính hiện đúng trước khi gán tiếp. Task Pose bắt đầu với ảnh trống.
+3. Tại task OMS, dùng **Actions → Upload annotations** với định dạng **CVAT 1.1** và tệp `data/prelabels/work_noisy.xml`. Mở một ảnh trong nhóm `w11`–`w20` để xác nhận box và thuộc tính hiện đúng trước khi gán tiếp. Task Pose bắt đầu với ảnh trống.
 4. Gán bằng **Shape**. Sau lần gán đầu và sau khi review, lưu rồi chọn **Actions → Export task dataset → CVAT for images 1.1**. Tắt **Save images** nếu hiện tùy chọn. Lấy `annotations.xml` từ ZIP và lưu đúng tên `oms.xml` hoặc `pose.xml` trong `exports/before/` hoặc `exports/after/`. [Hướng dẫn export của CVAT](https://docs.cvat.ai/docs/dataset_management/export-datasets/)
 
 Trong task chính, mỗi người chỉ chỉnh ảnh được phân công. Gán độc lập trong task riêng và giữ hai bản để reviewer đối chiếu. Thử quyền mở và sửa task với tài khoản thành viên ngay khi bắt đầu.
 
 ## Checkpoint
 
-| Mốc | Bằng chứng |
-|---|---|
-| 0–45 phút | Cài gói, tạo hai task, kiểm prelabel và thống nhất cách gán trên 4 ảnh calibration |
-| 45–150 phút | Gán song song, lưu đủ `exports/before/` và giữ bản gán độc lập cho reviewer |
-| 150–210 phút | Chốt bất đồng, điền phiếu QC, xuất `exports/after/` và chạy checker |
-| 210–240 phút | Hoàn thành báo cáo và đối chiếu fork với [checklist nộp bài](SUBMISSION.md#kiểm-tra-và-nộp) |
+Theo [CHECKPOINTS.md](CHECKPOINTS.md) để kiểm sản phẩm từ lúc cài gói đến lúc nộp.
 
 ## Lệnh tự kiểm
 
@@ -93,7 +88,7 @@ python -m oms_lab compare --before reports/before --after reports/after --out re
 
 `check` trả exit 5 nếu còn ERROR và có cờ `--fail-on-confirmed-errors`. REVIEW không tự là lỗi. Hai người lớn cùng ghế là REVIEW; người lớn bế trẻ cũng là REVIEW và có thể bỏ qua nếu ảnh đúng như vậy.
 
-Hai script ngắn trên slide (COCO) nằm ở `scripts/kiem_oms.py`. Export chuẩn của lab là XML. Nếu COCO làm rơi thuộc tính, bỏ file đó và dùng XML.
+`scripts/kiem_oms.py` minh họa kiểm dữ liệu COCO. Bài nộp dùng CVAT XML theo [SUBMISSION.md](SUBMISSION.md).
 
 ## Calibration (không nộp)
 
@@ -105,19 +100,9 @@ Pose chỉ trên 8 ảnh `w01`, `w03`, `w04`, `w05`, `w08`, `w09`, `w13`, `w20`.
 
 Điểm outside không đặt tọa độ giả ở (0, 0) rồi để visible. CVAT vẫn cần một cặp số khi export; cờ `outside=1` mới là trạng thái. Checker bỏ qua tọa độ của điểm outside.
 
-## Rubric (100 + 20)
+## Rubric
 
-| Mục | Điểm |
-|---|---:|
-| Seat map, manifest, quyền dữ liệu | 10 |
-| Box và thuộc tính OMS | 30 |
-| Pose 17 trên 8 ảnh | 25 |
-| QC 4, review, before/after, quyết định | 25 |
-| Báo cáo và lệnh chạy lại | 10 |
-| Bonus một công cụ (seat checker, pose checker, hoặc review helper) | +10 |
-| Bonus thí nghiệm trên chính ảnh này, không lấy model làm gold | +10 |
-
-Bonus không có lời giải trong repo. Interface gợi ý: đọc `work/*.jsonl`, ghi `issues.csv` cùng cột với checker nền, có test cho ca người lớn bế trẻ (không được xóa) và ca ghế `not_present`.
+Xem [RUBRIC.md](RUBRIC.md) để đọc cách tính điểm OMS, các mục Coach chấm tay và điểm bonus.
 
 ## Câu hỏi khi kẹt
 

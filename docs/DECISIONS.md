@@ -37,7 +37,7 @@ Các mốc 3–4 giờ giả định nhóm gán OMS, pose và lượt gán độ
 - `can_review` thiếu trong XML là missing (`E_SCHEMA`). Chuỗi `false` parse thành false.
 - Checker nền giao cho học viên: `E_SCHEMA`, `E_BBOX`, `E_SEAT_LAYOUT`, `R_DUP_SEAT`, `R_CHILD_DRIVER`, `R_BELT_OCC`, `R_PENDING`, `R_SMALL_ITEM`, `E_POSE_IDS`, `R_SCOPE`. Không giao detector bỏ sót trẻ dựa trên ảnh. Việc đó nằm ở gold của coach.
 - Ngưỡng IoU: cạnh ngắn gold `< 20` không chấm; `[20, 50)` cần IoU ≥ 0.70; `≥ 50` cần ≥ 0.85. Ghép box bằng greedy, hòa theo annotation id, ngưỡng ghép 0.5, ghép xuyên class khi IoU đủ để một vật bị gán nhầm class chỉ tính một đơn vị.
-- Biên quyết định: ≤ 5% và đủ cổng thì Release; > 5% đến 10% Hold; > 10% Rework. Đúng 10% là Hold. Bỏ sót child (người hoặc người tổng hợp đã có trong gold) hoặc ≥ 3 đơn vị cùng một kiểu lỗi là Rework kể cả khi tỷ lệ ≤ 10%.
+- Dùng [rubric](../RUBRIC.md#release-hold-và-rework) để đối chiếu các ngưỡng và trường hợp trẻ bị gán nhầm.
 
 ## Trạng thái nghiệm thu
 

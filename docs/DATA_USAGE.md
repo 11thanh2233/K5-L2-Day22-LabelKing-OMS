@@ -1,6 +1,6 @@
 # Dữ liệu được phép dùng trong lab
 
-Chỉ dùng ảnh trong `data/images/` và manifest `data/manifests/images.jsonl`.
+Chỉ dùng ảnh trong `data/images/`. Manifest gốc `data/manifests/images.jsonl` mô tả ảnh demo/calibration. Sau khi cài gói, dùng `work/images.jsonl` để chạy checker cho cả phần bài làm.
 
 - Giấy phép: CC BY-NC-SA 4.0, SVIRO / DFKI. Chi tiết ở `data/licenses/SVIRO.md`.
 - Ảnh là render cabin, không phải hành khách thật. Không đăng ảnh lên dịch vụ ngoài nếu buổi học chưa cho phép, kể cả khi ảnh là tổng hợp: giữ dữ liệu trong máy lab.

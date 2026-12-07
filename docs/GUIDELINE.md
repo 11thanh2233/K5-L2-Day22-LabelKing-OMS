@@ -67,4 +67,4 @@ Trả lời yes / no / N/A, có ảnh và id làm bằng chứng.
 7. Box ôm phần nhìn thấy, cờ occluded đúng?
 8. Đã lưu và export CVAT for images 1.1, không mất thuộc tính?
 
-Release khi lỗi đã xác nhận ≤ 5%, các chỉ số bắt buộc đạt, không còn ca nặng. Hold khi > 5% đến 10%, hoặc thiếu căn cứ. Rework khi > 10%, hoặc có ít nhất 3 lỗi cùng kiểu, hoặc bỏ sót trẻ đã xác nhận. Đúng 5% mà vẫn bỏ sót trẻ thì Rework. Sau khi sửa phải kiểm lại trên cùng mẫu.
+Chọn Release, Hold hoặc Rework theo [rubric](../RUBRIC.md#release-hold-và-rework). Sau khi sửa, kiểm lại trên cùng mẫu.

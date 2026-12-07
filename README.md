@@ -2,12 +2,18 @@
 
 Lab K5 L2–L3 về gán nhãn hệ thống giám sát người ngồi trong xe (OMS), làm theo nhóm 4–5 người. Ca sáng dùng `class-a`, ca chiều dùng `class-b`. Nhận gói từ Lab Coach của đúng ca.
 
+Nhóm thực hành gán box, thuộc tính ghế và pose 17 điểm trong CVAT. Nhóm dùng bản gán độc lập, phiếu QC và kết quả trước/sau review để quyết định Release, Hold hoặc Rework.
+
 Bắt đầu bằng [fork và clone](STUDENT_LAB.md#bước-0--fork-và-clone). Nộp URL fork public của nhóm theo [hướng dẫn nộp bài](SUBMISSION.md#tên-repo-nộp).
 
 | Tài liệu | Việc |
 |---|---|
 | [STUDENT_LAB.md](STUDENT_LAB.md) | đề bài 3–4 giờ, nhóm 4–5 người |
 | [SUBMISSION.md](SUBMISSION.md) | tên repo, tệp cần nộp và kênh LMS |
+| [CHECKPOINTS.md](CHECKPOINTS.md) | sản phẩm và cách tự kiểm theo từng mốc |
+| [RUBRIC.md](RUBRIC.md) | tiêu chí, điểm và điều kiện chấm |
+| [RULES.md](RULES.md) | quy tắc làm nhóm, sử dụng dữ liệu và công cụ |
+| [TEAM.md](TEAM.md) | mẫu thông tin nhóm và phân công |
 | [docs/GUIDELINE.md](docs/GUIDELINE.md) | lớp nhãn, seat map, pose, QC 4 |
 | [docs/DECISIONS.md](docs/DECISIONS.md) | chỗ thu nhỏ so với plan 60 ảnh, và chỗ gold không chấm |
 | [docs/DATA_USAGE.md](docs/DATA_USAGE.md) | SVIRO, CC BY-NC-SA 4.0 |

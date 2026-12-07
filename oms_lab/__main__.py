@@ -17,6 +17,7 @@ from oms_lab.normalize import load_manifest_by_name, normalize_xml, read_jsonl, 
 from oms_lab.pack import install_pack
 from oms_lab.qc import check_dir, write_report
 from oms_lab.schema import load_json
+from oms_lab.submission import validate_submission
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -99,6 +100,13 @@ def cmd_normalize(args) -> int:
 def cmd_install_pack(args) -> int:
     install_pack(Path(args.pack))
     print("installed 20 work images; use work/images.jsonl and submit qc/pack_manifest.jsonl")
+    return 0
+
+
+def cmd_verify_submission(args) -> int:
+    cfg = _load_config(args.config)
+    validate_submission(Path(args.root), cfg["_seat_map"], cfg["_thresholds"])
+    print("Submission format and final annotation schema OK. Pose coverage, QC evidence and reports need review.")
     return 0
 
 
@@ -208,6 +216,11 @@ def build_parser() -> argparse.ArgumentParser:
     pack = sub.add_parser("install-pack")
     pack.add_argument("--pack", required=True, help="directory containing the extracted data/ folder")
     pack.set_defaults(func=cmd_install_pack)
+
+    verify = sub.add_parser("verify-submission")
+    verify.add_argument("--root", default=".")
+    verify.add_argument("--config", default="config/lab.yaml")
+    verify.set_defaults(func=cmd_verify_submission)
 
     schema = sub.add_parser("schema")
     schema_sub = schema.add_subparsers(dest="schema_cmd", required=True)
