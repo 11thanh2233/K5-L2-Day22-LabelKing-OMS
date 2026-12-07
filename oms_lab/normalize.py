@@ -28,8 +28,10 @@ def load_manifest_by_name(path: Path | None) -> dict[str, dict]:
     return out
 
 
-def normalize_xml(path: Path, manifest: dict[str, dict] | None = None) -> dict:
-    parsed = parse_cvat_images(path)
+def normalize_xml(
+    path: Path, manifest: dict[str, dict] | None = None, *, reject_metadata: bool = False,
+) -> dict:
+    parsed = parse_cvat_images(path, reject_metadata=reject_metadata)
     manifest = manifest or {}
     digest = hashlib.sha256(Path(path).read_bytes()).hexdigest()
     images, boxes, poses, warnings = [], [], [], list(parsed["warnings"])

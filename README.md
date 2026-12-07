@@ -21,17 +21,23 @@ Bắt đầu bằng [fork và clone](STUDENT_LAB.md#bước-0--fork-và-clone). 
 
 ## Cài và kiểm tra
 
-Kiểm tra `git --version` và `python --version`. Dùng Python 3.10 trở lên. Từ thư mục repo, tạo môi trường một lần bằng `python -m venv .venv`, rồi kích hoạt môi trường trong terminal đang dùng.
+Kiểm tra `git --version` và dùng Python 3.10 trở lên. Từ gốc repo, tạo `.venv` một lần rồi kích hoạt trong terminal đang dùng.
 
 **PowerShell**
 
 ```powershell
+python --version
+python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 ```
+
+Nếu PowerShell nhận `py` nhưng không nhận `python` trước khi kích hoạt, dùng `py -3 --version` và `py -3 -m venv .venv`.
 
 **macOS/Linux**
 
 ```bash
+python3 --version
+python3 -m venv .venv
 source .venv/bin/activate
 ```
 

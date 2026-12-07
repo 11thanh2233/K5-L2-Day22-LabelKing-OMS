@@ -17,7 +17,7 @@ from oms_lab.normalize import load_manifest_by_name, normalize_xml, read_jsonl, 
 from oms_lab.pack import install_pack
 from oms_lab.qc import check_dir, write_report
 from oms_lab.schema import load_json
-from oms_lab.submission import validate_submission
+from oms_lab.submission import strip_submission_metadata, validate_submission
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -100,6 +100,12 @@ def cmd_normalize(args) -> int:
 def cmd_install_pack(args) -> int:
     install_pack(Path(args.pack))
     print("installed 20 work images; use work/images.jsonl and submit qc/pack_manifest.jsonl")
+    return 0
+
+
+def cmd_strip_metadata(args) -> int:
+    cleaned = strip_submission_metadata(Path(args.root))
+    print(f"Removed CVAT metadata from {cleaned} submission XML file(s).")
     return 0
 
 
@@ -216,6 +222,10 @@ def build_parser() -> argparse.ArgumentParser:
     pack = sub.add_parser("install-pack")
     pack.add_argument("--pack", required=True, help="directory containing the extracted data/ folder")
     pack.set_defaults(func=cmd_install_pack)
+
+    strip_metadata = sub.add_parser("strip-metadata", help="remove CVAT metadata from the four submission XMLs")
+    strip_metadata.add_argument("--root", default=".")
+    strip_metadata.set_defaults(func=cmd_strip_metadata)
 
     verify = sub.add_parser("verify-submission")
     verify.add_argument("--root", default=".")

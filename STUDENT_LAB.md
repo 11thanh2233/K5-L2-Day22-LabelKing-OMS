@@ -55,8 +55,8 @@ Prelabel cố ý có lỗi. Sửa theo ảnh và guideline, không nộp lại n
 ## Gợi ý chia việc (nhóm 5)
 
 - Người A: ảnh trống `w01`–`w05`, pose trên `w01`, `w03`, `w04`, `w05`.
-- Người B: ảnh trống `w06`–`w10`, pose trên `w08`, `w09`.
-- Người C sửa `w11`–`w20` và làm pose trên `w13`, `w20`.
+- Người B: ảnh trống `w06`–`w10`, pose trên `w08`, `w09`, `w13`, `w20`.
+- Người C: sửa OMS trên `w11`–`w20`.
 - Người D gán độc lập lần hai trên các ảnh OMS và pose đã chỉ định, rồi bàn giao cho người E.
 - Người E: reviewer. Seat map, phiếu QC 4, chạy script, quyết định bàn giao.
 
@@ -64,8 +64,9 @@ Prelabel cố ý có lỗi. Sửa theo ảnh và guideline, không nộp lại n
 
 1. Dùng CVAT do lớp cấp. Thành viên có quyền tạo task hoặc Coach tạo hai task ảnh riêng cho nhóm, chẳng hạn `class-a-Nhom01-OMS` và `class-a-Nhom01-Pose`. Ca chiều thay bằng `class-b`. Chọn các JPEG gốc từ gói đã cài, giữ nguyên tên và kích thước. Task OMS lấy 20 ảnh bài làm. Task Pose lấy 8 ảnh tại mục [Pose](#pose).
 2. Ở task OMS, mở **Labels → Raw**, dán nội dung [cvat_oms_labels.json](config/cvat_oms_labels.json) rồi chọn **Done**. Làm tương tự với [cvat_pose_labels.json](config/cvat_pose_labels.json) cho task Pose. Thực hiện trước khi tạo task.
-3. Tại task OMS, dùng **Actions → Upload annotations** với định dạng **CVAT 1.1** và tệp `data/prelabels/work_noisy.xml`. Mở một ảnh trong nhóm `w11`–`w20` để xác nhận box và thuộc tính hiện đúng trước khi gán tiếp. Task Pose bắt đầu với ảnh trống.
-4. Gán bằng **Shape**. Sau lần gán đầu và sau khi review, lưu rồi chọn **Actions → Export task dataset → CVAT for images 1.1**. Tắt **Save images** nếu hiện tùy chọn. Lấy `annotations.xml` từ ZIP và lưu đúng tên `oms.xml` hoặc `pose.xml` trong `exports/before/` hoặc `exports/after/`. [Hướng dẫn export của CVAT](https://docs.cvat.ai/docs/dataset_management/export-datasets/)
+3. Trong **Advanced configuration** lúc tạo task, đặt **Segment size** là 5 cho OMS và 4 cho Pose, **Overlap size** là 0. Sau khi tạo, kiểm thứ tự ảnh. Task OMS có 4 job, mỗi job 5 ảnh. Task Pose có 2 job, mỗi job 4 ảnh. Giao job theo tên ảnh ở phần chia việc. [Cấu hình task CVAT](https://docs.cvat.ai/docs/workspace/tasks-page/)
+4. Tại task OMS, dùng **Actions → Upload annotations** với định dạng **CVAT 1.1** và tệp `data/prelabels/work_noisy.xml`. Mở một ảnh trong nhóm `w11`–`w20` để xác nhận box và thuộc tính hiện đúng trước khi gán tiếp. Task Pose bắt đầu với ảnh trống.
+5. Gán bằng **Shape**. Sau lần gán đầu và sau khi review, lưu rồi chọn **Actions → Export task dataset → CVAT for images 1.1** ở cấp task. Tắt **Save images** nếu hiện tùy chọn. Lấy `annotations.xml` từ ZIP và lưu đúng tên `oms.xml` hoặc `pose.xml` trong `exports/before/` hoặc `exports/after/`. Làm sạch metadata trước khi nộp theo [hướng dẫn nộp](SUBMISSION.md#kiểm-tra-và-nộp). [Hướng dẫn export của CVAT](https://docs.cvat.ai/docs/dataset_management/export-datasets/)
 
 Nếu workspace dùng CVAT Organization, Coach hoặc người có quyền quản lý giao job theo phạm vi ảnh. Thành viên có vai trò Worker mở job được giao trên trang **Jobs**. Trước khi chia việc, thử quyền sửa bằng tài khoản thành viên và quyền xuất ở cấp task bằng tài khoản trưởng nhóm hoặc Coach. Gán độc lập trong task riêng và giữ hai bản cho reviewer. [Vai trò trong CVAT](https://docs.cvat.ai/docs/account_management/user-roles/)
 

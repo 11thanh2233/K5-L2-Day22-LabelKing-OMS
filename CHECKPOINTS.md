@@ -6,7 +6,7 @@ Các mốc tính từ lúc nhóm bắt đầu làm bài. Xem [trình tự thao t
 
 - **Mục tiêu** · Thống nhất seat map, nhãn và trường hợp cần review.
 - **Cần làm** · Fork, tạo môi trường, cài đúng gói ca và tạo hai task CVAT. Gán thử 4 ảnh calibration.
-- **Sản phẩm** · Task OMS có prelabel; task Pose có 8 ảnh đúng phạm vi.
+- **Sản phẩm** · Task OMS có prelabel và 4 job. Task Pose có 8 ảnh đúng phạm vi, chia thành 2 job.
 - **Tự kiểm** · Chạy preflight, kiểm tiền tố ảnh đúng ca, mở ảnh số 11 để kiểm prelabel và thử quyền sửa job, quyền export task.
 
 ## CP2 — Gán lần đầu, 45–150 phút
@@ -26,6 +26,6 @@ Các mốc tính từ lúc nhóm bắt đầu làm bài. Xem [trình tự thao t
 ## CP4 — Bàn giao, 210–240 phút
 
 - **Mục tiêu** · Coach lấy được đúng bản nhóm nộp và xem lại được bằng chứng.
-- **Cần làm** · Hoàn tất báo cáo, chạy `verify-submission`, tạo tag và nộp theo [SUBMISSION.md](SUBMISSION.md).
+- **Cần làm** · Hoàn tất báo cáo, chạy `strip-metadata` và `verify-submission`, tạo tag và nộp theo [SUBMISSION.md](SUBMISSION.md).
 - **Sản phẩm** · Fork public chứa commit gắn tag `day22-submission` và báo cáo của toàn nhóm.
 - **Tự kiểm** · Mở tag khi chưa đăng nhập GitHub để đối chiếu danh sách tệp.

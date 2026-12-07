@@ -5,6 +5,7 @@ from __future__ import annotations
 import csv
 import re
 from pathlib import Path
+from tempfile import TemporaryDirectory
 from xml.etree.ElementTree import ParseError
 
 from defusedxml.common import DefusedXmlException
@@ -12,10 +13,11 @@ from defusedxml.common import DefusedXmlException
 from oms_lab.normalize import load_manifest_by_name, normalize_xml
 from oms_lab.pack import work_pack_class
 from oms_lab.qc import check_boxes, check_poses
+from oms_lab.xmlio import cvat_xml_without_metadata
 
 
 PACK_MANIFEST = "qc/pack_manifest.jsonl"
-SUBMISSION_CONTRACT_VERSION = 4
+SUBMISSION_CONTRACT_VERSION = 5
 QC_FORM = "qc/qc_form.csv"
 REVIEW_LOG = "qc/review_log.csv"
 AFTER_OMS = "exports/after/oms.xml"
@@ -23,6 +25,24 @@ AFTER_POSE = "exports/after/pose.xml"
 EXPORTS = (AFTER_OMS, AFTER_POSE, "exports/before/oms.xml", "exports/before/pose.xml")
 REQUIRED_FILES = (*EXPORTS, PACK_MANIFEST, QC_FORM, REVIEW_LOG, "TEAM.md", "report/team/group_report.md")
 INDIVIDUAL_REPORT = re.compile(r"report/team/[A-Za-z0-9]+_[A-Za-z0-9]+(?:_[A-Za-z0-9]+)*\.md")
+
+
+def strip_submission_metadata(root: Path) -> int:
+    cleaned = {}
+    for name in EXPORTS:
+        path = root / name
+        try:
+            data = cvat_xml_without_metadata(path)
+        except (ParseError, DefusedXmlException, ValueError) as exc:
+            raise ValueError(f"invalid CVAT XML in {name}: {exc}") from exc
+        if data is not None:
+            cleaned[path] = data
+    for path, data in cleaned.items():
+        with TemporaryDirectory(prefix=".oms-", dir=path.parent) as temp_dir:
+            temporary = Path(temp_dir) / path.name
+            temporary.write_bytes(data)
+            temporary.replace(path)
+    return len(cleaned)
 
 
 def is_individual_report(path: str) -> bool:
@@ -95,7 +115,7 @@ def _check_review_log(root: Path, image_names: set[str]) -> None:
 
 def _load_export(root: Path, name: str, manifest: dict, *, pose: bool) -> dict:
     try:
-        payload = normalize_xml(root / name, manifest)
+        payload = normalize_xml(root / name, manifest, reject_metadata=True)
     except (ParseError, DefusedXmlException, ValueError) as exc:
         raise ValueError(f"invalid CVAT XML in {name}: {exc}") from exc
     names = [row["file_name"] for row in payload["images"]]

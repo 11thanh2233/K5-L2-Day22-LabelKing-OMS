@@ -2,7 +2,7 @@
 
 ## Loại bài
 
-Bài nhóm 4–5 thành viên. Mỗi thành viên nộp lại cùng URL fork của nhóm bằng tài khoản LMS cá nhân.
+Bài nhóm 4–5 thành viên. Mỗi thành viên nộp cùng URL fork của nhóm bằng tài khoản LMS cá nhân.
 
 ## Tên repo nộp
 
@@ -28,14 +28,20 @@ src/                            # mã bonus nếu làm
 
 Sao chép [mẫu phiếu QC](data/templates/qc_form.csv), trả lời đủ 8 mục bằng `yes`, `no` hoặc `N/A` kèm bằng chứng và người kiểm. Lưu hai tệp ở dạng CSV UTF-8. Checker đọc dấu phẩy hoặc dấu chấm phẩy theo dòng tiêu đề. Giữ nguyên tên và thứ tự các cột trong mẫu.
 
-Dùng [mẫu review log](data/templates/review_log.csv) để ghi từng vấn đề. Điền tên JPEG gốc vào `image`, mô tả vào `issue`, trạng thái `open`, `confirmed`, `ignored` hoặc `fixed` vào `status`, lý do vào `reason` và tên người kiểm vào `reviewer`. Nếu hai lượt gán không có vấn đề cần ghi, giữ tiêu đề CSV và giải thích kết quả đối chiếu trong báo cáo nhóm. Giữ nguyên `qc/pack_manifest.jsonl` do lệnh cài gói tạo.
+Dùng [mẫu review log](data/templates/review_log.csv) để ghi từng vấn đề. Với lỗi từ checker, chép cột `file_name` trong `reports/before/issues.csv` hoặc `reports/after/issues.csv` vào cột `image` của review log. Điền mô tả vào `issue`, trạng thái `open`, `confirmed`, `ignored` hoặc `fixed` vào `status`, lý do vào `reason` và tên người kiểm vào `reviewer`. Nếu hai lượt gán không có vấn đề cần ghi, giữ tiêu đề CSV và giải thích kết quả đối chiếu trong báo cáo nhóm. Giữ nguyên `qc/pack_manifest.jsonl` do lệnh cài gói tạo.
 
 ## Kiểm tra và nộp
 
 1. Dùng terminal đã [kích hoạt `.venv`](README.md#cài-và-kiểm-tra) để chạy [lệnh tự kiểm](STUDENT_LAB.md#lệnh-tự-kiểm). Xác nhận cả hai bản OMS có 20 ảnh và hai bản Pose có 8 ảnh đúng phạm vi. Xử lý mục `R_CHILD_REVIEW_FLAG` và dùng bằng chứng trong báo cáo để giải thích các mục REVIEW còn lại.
-2. Nếu phần `<meta>` trong XML chứa email, thông tin tài khoản hoặc URL nội bộ, bỏ khối `<meta>…</meta>` khỏi bản nộp public. Giữ thẻ `<annotations>` và mọi thẻ `<image>`. Chạy lại checker sau khi sửa.
+2. Chạy `python -m oms_lab strip-metadata` từ gốc fork sau khi đã đặt đủ bốn XML. Lệnh bỏ toàn bộ khối `<meta>` khỏi các tệp trong `exports/before/` và `exports/after/`, giữ nguyên nhãn và tọa độ. Nếu xuất lại XML, chạy lại lệnh này trước khi stage.
 3. Chạy `python -m oms_lab verify-submission` từ gốc fork. Lệnh đối chiếu tên và kích thước ảnh trong bốn XML theo manifest, kiểm hai CSV, báo cáo theo MSSV và schema của bản cuối. Nếu tên hoặc kích thước lệch manifest, xuất lại từ task của đúng ca dùng JPEG gốc. Mỗi skeleton bản cuối cần nhãn `person` và box `person` cùng ảnh, cùng ghế. Đối chiếu độ đầy đủ của pose và bằng chứng bằng mắt.
-4. Kiểm `git status --short`, stage các tệp cần nộp rồi chạy `git diff --cached --name-only` trước khi commit và push. Giữ ảnh lớp, gói ZIP, prelabel và thông tin đăng nhập trên máy lab.
+4. Trước commit đầu, chạy `git var GIT_AUTHOR_IDENT`. Nếu Git báo `Author identity unknown`, đặt tên và email cho repo bằng hai lệnh dưới đây. Dùng email `noreply` của tài khoản GitHub nếu muốn giữ kín email cá nhân. Kiểm `git status --short`, stage các tệp cần nộp rồi chạy `git diff --cached --name-only` trước khi commit và push. Giữ ảnh lớp, gói ZIP, prelabel và thông tin đăng nhập trên máy lab. [Cài email commit trên GitHub](https://docs.github.com/en/account-and-profile/how-tos/email-preferences/setting-your-commit-email-address)
+
+   ```text
+   git config user.name "TEN_CUA_BAN"
+   git config user.email "EMAIL_COMMIT_CUA_BAN"
+   ```
+
 5. Tại commit nộp cuối, chạy `git tag day22-submission` và `git push origin refs/tags/day22-submission`. Mở fork trong cửa sổ riêng tư để xác nhận người chấm thấy tag và đủ tệp. Mỗi thành viên nộp cùng URL fork public tại mục Day 22 trên LMS. Nếu LMS yêu cầu SHA, lấy bằng `git rev-parse day22-submission`.
 
 ## Cập nhật bài trước hạn
