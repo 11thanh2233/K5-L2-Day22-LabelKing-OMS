@@ -20,6 +20,10 @@ def _field_ok(gold: dict, pred: dict, field: str) -> bool | None:
     return g == p
 
 
+def _is_child(box: dict) -> bool:
+    return box.get("label") == "person" and box.get("age") == "child"
+
+
 def score_boxes(gold: list[dict], pred: list[dict], thresholds: dict) -> dict:
     grouped_g: dict[str, list] = {}
     grouped_p: dict[str, list] = {}
@@ -69,9 +73,14 @@ def score_boxes(gold: list[dict], pred: list[dict], thresholds: dict) -> dict:
                     iou_scored[0] += 1
                 else:
                     errors.append("iou")
-            if g.get("label") == "person" and g.get("age") == "child" and g.get("subject_kind") == "human":
-                real_child_support += 1
-                real_child_hit += 1
+            if _is_child(g):
+                subject = g.get("subject_kind")
+                if subject == "human":
+                    real_child_support += 1
+                    real_child_hit += _is_child(p)
+                if subject in {"human", "synthetic_person"} and not _is_child(p):
+                    errors.append("missed_child")
+                    missed_lab_child += 1
             units.append({
                 "image_uid": image_uid,
                 "kind": "matched",
@@ -81,15 +90,11 @@ def score_boxes(gold: list[dict], pred: list[dict], thresholds: dict) -> dict:
             })
         for g in linked["unmatched_gold"]:
             errors = ["missed"]
-            lab_child = (
-                g.get("label") == "person"
-                and g.get("age") == "child"
-                and g.get("subject_kind") in {"human", "synthetic_person"}
-            )
+            lab_child = _is_child(g) and g.get("subject_kind") in {"human", "synthetic_person"}
             if lab_child:
                 errors.append("missed_child")
                 missed_lab_child += 1
-            if g.get("label") == "person" and g.get("age") == "child" and g.get("subject_kind") == "human":
+            if _is_child(g) and g.get("subject_kind") == "human":
                 real_child_support += 1
             units.append({"image_uid": image_uid, "kind": "missed", "errors": errors, "gold_id": g["annotation_uid"]})
         for p in linked["unmatched_pred"]:

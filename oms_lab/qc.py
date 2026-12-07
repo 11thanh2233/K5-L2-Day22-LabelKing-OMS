@@ -2,8 +2,10 @@
 
 from __future__ import annotations
 
+import csv
 import json
 from collections import defaultdict
+from html import escape
 from pathlib import Path
 
 from oms_lab.normalize import read_jsonl
@@ -63,12 +65,17 @@ def check_boxes(boxes: list[dict], images: dict[str, dict], seat_map: dict, thre
                 issues.append(_issue("E_SCHEMA", "ERROR", box["image_uid"], uids, "missing can_review"))
             else:
                 try:
-                    parse_bool(flag)
+                    needs_review = parse_bool(flag)
                 except ValueError:
                     issues.append(_issue("E_SCHEMA", "ERROR", box["image_uid"], uids, f"bad can_review={flag!r}"))
                 else:
-                    if parse_bool(flag):
+                    if needs_review:
                         issues.append(_issue("R_PENDING", "REVIEW", box["image_uid"], uids, "can_review is set"))
+                    elif box.get("age") == "child":
+                        issues.append(_issue(
+                            "R_CHILD_REVIEW_FLAG", "REVIEW", box["image_uid"], uids,
+                            "Set can_review=true on a child box, or review the age label.",
+                        ))
             if seat in PERSON_SEATS and seat not in allowed:
                 issues.append(_issue(
                     "E_SEAT_LAYOUT", "ERROR", box["image_uid"], uids,
@@ -154,10 +161,15 @@ def check_poses(poses: list[dict], images: dict[str, dict]) -> list[dict]:
 
 
 def check_dir(work: Path, seat_map: dict, thresholds: dict) -> dict:
+    for name in ("images.jsonl", "boxes.jsonl", "poses.jsonl"):
+        if not (work / name).is_file():
+            raise FileNotFoundError(work / name)
     images = {row["image_uid"]: row for row in read_jsonl(work / "images.jsonl")}
     boxes = read_jsonl(work / "boxes.jsonl")
     poses = read_jsonl(work / "poses.jsonl")
     issues = check_boxes(boxes, images, seat_map, thresholds) + check_poses(poses, images)
+    for issue in issues:
+        issue["file_name"] = images.get(issue["image_uid"], {}).get("file_name", "")
     summary = {
         "n_images": len(images),
         "n_boxes": len(boxes),
@@ -171,27 +183,28 @@ def check_dir(work: Path, seat_map: dict, thresholds: dict) -> dict:
 def write_report(result: dict, out_dir: Path) -> None:
     out_dir.mkdir(parents=True, exist_ok=True)
     issues = result["issues"]
-    header = "rule_id,severity,image_uid,annotation_uids,seat,description\n"
-    lines = [header]
-    for row in issues:
-        uids = "|".join(row.get("annotation_uids") or [])
-        desc = row["description"].replace(",", ";")
-        lines.append(
-            f"{row['rule_id']},{row['severity']},{row['image_uid']},{uids},{row.get('seat','')},{desc}\n"
-        )
-    (out_dir / "issues.csv").write_text("".join(lines), encoding="utf-8")
+    with (out_dir / "issues.csv").open("w", encoding="utf-8", newline="") as stream:
+        writer = csv.writer(stream)
+        writer.writerow(("rule_id", "severity", "image_uid", "annotation_uids", "seat", "description", "file_name"))
+        for row in issues:
+            writer.writerow((
+                row["rule_id"], row["severity"], row["image_uid"], "|".join(row.get("annotation_uids") or []),
+                row.get("seat", ""), row["description"], row.get("file_name", ""),
+            ))
     (out_dir / "issues.json").write_text(json.dumps(issues, indent=2, ensure_ascii=False), encoding="utf-8")
     (out_dir / "summary.json").write_text(json.dumps(result["summary"], indent=2), encoding="utf-8")
     rows_html = "".join(
-        f"<tr><td>{row['severity']}</td><td>{row['rule_id']}</td><td>{row['image_uid']}</td>"
-        f"<td>{', '.join(row.get('annotation_uids') or [])}</td><td>{row['description']}</td></tr>"
+        f"<tr><td>{escape(row['severity'])}</td><td>{escape(row['rule_id'])}</td>"
+        f"<td>{escape(row.get('file_name') or row['image_uid'])}</td>"
+        f"<td>{escape(', '.join(row.get('annotation_uids') or []))}</td>"
+        f"<td>{escape(row['description'])}</td></tr>"
         for row in issues
     )
     html = (
         "<!DOCTYPE html><meta charset='utf-8'><title>OMS QC</title>"
         "<h1>OMS QC</h1>"
         f"<p>ERROR {result['summary']['n_error']} · REVIEW {result['summary']['n_review']}</p>"
-        "<table border='1' cellpadding='4'><tr><th>severity</th><th>rule</th><th>image</th><th>ids</th><th>mô tả</th></tr>"
+        "<table border='1' cellpadding='4'><tr><th>severity</th><th>rule</th><th>tên ảnh</th><th>ids</th><th>mô tả</th></tr>"
         f"{rows_html}</table>"
     )
     (out_dir / "report.html").write_text(html, encoding="utf-8")

@@ -1,3 +1,4 @@
+import csv
 import json
 from pathlib import Path
 
@@ -8,6 +9,7 @@ from oms_lab.metrics import decide, score_boxes
 from oms_lab.pose_score import flip_points, score_pose
 from oms_lab.qc import check_boxes, check_poses, pose_scope
 from oms_lab.schema import iou_pass_threshold, parse_bool
+from oms_lab.submission import EXPORTS
 from oms_lab.xmlio import parse_cvat_images, write_images_xml
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -100,6 +102,12 @@ def test_t06_empty_child_seat_is_not_a_missing_child():
     found = rules([seat])
     assert "G_MISSING_CHILD" not in ids(found)
     assert "R_CHILD_SEAT_OCC" not in ids(found)
+
+
+def test_child_review_flag_is_a_warning_when_false():
+    findings = rules([person(age="child", can_review="false")])
+    assert [(item["rule_id"], item["severity"]) for item in findings] == [("R_CHILD_REVIEW_FLAG", "REVIEW")]
+    assert "R_CHILD_REVIEW_FLAG" not in ids(rules([person(age="child", can_review=True), person()]))
 
 
 def test_t09_child_on_s1_is_review_when_seat_exists():
@@ -312,7 +320,7 @@ def test_xml_roundtrip_and_entity_block(tmp_path):
 
 def test_cli_check_on_fixture(tmp_path):
     image = {
-        "name": "a.jpg", "width": 640, "height": 480,
+        "name": "a, b & c.jpg", "width": 640, "height": 480,
         "boxes": [{
             "label": "person", "bbox": [10, 10, 80, 200], "occluded": False,
             "attributes": {"seat": "S1", "age": "adult", "belt": "unknown", "can_review": "false"},
@@ -331,3 +339,33 @@ def test_cli_check_on_fixture(tmp_path):
     assert code == 5
     summary = json.loads((out / "summary.json").read_text(encoding="utf-8"))
     assert summary["n_error"] >= 1
+    with (out / "issues.csv").open(encoding="utf-8", newline="") as stream:
+        assert next(csv.DictReader(stream))["file_name"] == image["name"]
+    assert json.loads((out / "issues.json").read_text(encoding="utf-8"))[0]["file_name"] == image["name"]
+    assert "a, b &amp; c.jpg" in (out / "report.html").read_text(encoding="utf-8")
+
+
+def test_strip_metadata_preserves_annotations_and_checks_all_files_before_writing(tmp_path):
+    raw = (
+        b'<annotations><version>1.1</version><meta><task><owner>'
+        b'<email>qa@example.invalid</email></owner></task></meta>'
+        b'<image name="a.jpg" width="100" height="100"><box label="item" '
+        b'xtl="1" ytl="2" xbr="30" ybr="40"><attribute name="seat">floor</attribute>'
+        b'</box></image></annotations>'
+    )
+    paths = [tmp_path / name for name in EXPORTS]
+    for path in paths:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(raw)
+    args = ["strip-metadata", "--root", str(tmp_path)]
+    paths[-1].write_bytes(b"<invalid")
+    assert main(args) == 2
+    assert paths[0].read_bytes() == raw
+    paths[-1].write_bytes(raw)
+    annotations = parse_cvat_images(paths[0])
+    assert main(args) == 0
+    cleaned = [path.read_bytes() for path in paths]
+    assert all(b"<meta" not in data and b"qa@example.invalid" not in data for data in cleaned)
+    assert all(parse_cvat_images(path) == annotations for path in paths)
+    assert main(args) == 0
+    assert [path.read_bytes() for path in paths] == cleaned

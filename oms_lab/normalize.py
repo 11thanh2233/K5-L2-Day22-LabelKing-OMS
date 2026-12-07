@@ -28,8 +28,10 @@ def load_manifest_by_name(path: Path | None) -> dict[str, dict]:
     return out
 
 
-def normalize_xml(path: Path, manifest: dict[str, dict] | None = None) -> dict:
-    parsed = parse_cvat_images(path)
+def normalize_xml(
+    path: Path, manifest: dict[str, dict] | None = None, *, reject_metadata: bool = False,
+) -> dict:
+    parsed = parse_cvat_images(path, reject_metadata=reject_metadata)
     manifest = manifest or {}
     digest = hashlib.sha256(Path(path).read_bytes()).hexdigest()
     images, boxes, poses, warnings = [], [], [], list(parsed["warnings"])
@@ -38,6 +40,12 @@ def normalize_xml(path: Path, manifest: dict[str, dict] | None = None) -> dict:
         image_uid = info.get("image_uid") or _uid_for_name(image["name"], manifest)
         width = int(info.get("width") or image["width"])
         height = int(info.get("height") or image["height"])
+        if (image["width"], image["height"]) != (width, height):
+            raise ValueError(
+                f"{path.name}: {image['name']} has XML image size "
+                f"{image['width']}x{image['height']}, expected {width}x{height} from manifest. "
+                "Use the original JPEGs and export again."
+            )
         images.append({
             "image_uid": image_uid,
             "file_name": image["name"],

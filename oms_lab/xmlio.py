@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from pathlib import Path
+from xml.etree.ElementTree import Element, tostring
 from xml.sax.saxutils import escape, quoteattr
 
 from defusedxml import ElementTree as ET
@@ -10,13 +11,30 @@ from defusedxml import ElementTree as ET
 from oms_lab.schema import parse_bool
 
 
-def parse_cvat_images(path: Path) -> dict:
+def _read_cvat_root(path: Path) -> Element:
     raw = Path(path).read_bytes()
     if b"<!ENTITY" in raw.upper() or b"<!DOCTYPE" in raw.upper():
         raise ValueError(f"rejected XML with doctype/entity: {path}")
-    root = ET.fromstring(raw)
+    root = ET.fromstring(raw, forbid_dtd=True)
     if root.tag != "annotations":
         raise ValueError(f"not a CVAT annotations file: {path}")
+    return root
+
+
+def cvat_xml_without_metadata(path: Path) -> bytes | None:
+    root = _read_cvat_root(path)
+    metadata = root.findall("meta")
+    if not metadata:
+        return None
+    for element in metadata:
+        root.remove(element)
+    return tostring(root, encoding="utf-8", xml_declaration=True)
+
+
+def parse_cvat_images(path: Path, *, reject_metadata: bool = False) -> dict:
+    root = _read_cvat_root(path)
+    if reject_metadata and root.find("meta") is not None:
+        raise ValueError("contains CVAT <meta>. Run python -m oms_lab strip-metadata before committing.")
     images = []
     warnings = []
     for image in root.findall("image"):

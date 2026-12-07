@@ -6,14 +6,18 @@ import argparse
 import json
 import sys
 from pathlib import Path
+from xml.etree.ElementTree import ParseError
 
 import yaml
+from defusedxml.common import DefusedXmlException
 
 from oms_lab import __version__
 from oms_lab.metrics import decide, score_boxes
 from oms_lab.normalize import load_manifest_by_name, normalize_xml, read_jsonl, write_normalized
+from oms_lab.pack import install_pack
 from oms_lab.qc import check_dir, write_report
 from oms_lab.schema import load_json
+from oms_lab.submission import strip_submission_metadata, validate_submission
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -71,7 +75,10 @@ def cmd_normalize(args) -> int:
     xmls = sorted(src.rglob("*.xml")) if src.is_dir() else [src]
     if not xmls:
         _die(2, f"no XML in {src}")
-    manifest = load_manifest_by_name(Path(args.manifest)) if args.manifest else {}
+    manifest_path = Path(args.manifest) if args.manifest else None
+    if manifest_path is not None and not manifest_path.is_file():
+        raise FileNotFoundError(manifest_path)
+    manifest = load_manifest_by_name(manifest_path)
     merged = {"images": [], "boxes": [], "poses": [], "warnings": [], "provenance": {"files": []}}
     seen = set()
     for xml in xmls:
@@ -87,6 +94,25 @@ def cmd_normalize(args) -> int:
         merged["provenance"]["files"].append(payload["provenance"])
     write_normalized(merged, Path(args.out))
     print(f"normalized {len(merged['images'])} images -> {args.out}")
+    return 0
+
+
+def cmd_install_pack(args) -> int:
+    install_pack(Path(args.pack))
+    print("installed 20 work images; use work/images.jsonl and submit qc/pack_manifest.jsonl")
+    return 0
+
+
+def cmd_strip_metadata(args) -> int:
+    cleaned = strip_submission_metadata(Path(args.root))
+    print(f"Removed CVAT metadata from {cleaned} submission XML file(s).")
+    return 0
+
+
+def cmd_verify_submission(args) -> int:
+    cfg = _load_config(args.config)
+    validate_submission(Path(args.root), cfg["_seat_map"], cfg["_thresholds"])
+    print("Submission format and final annotation schema OK. Pose coverage, QC evidence and reports need review.")
     return 0
 
 
@@ -193,6 +219,19 @@ def build_parser() -> argparse.ArgumentParser:
     pre.add_argument("--config", required=True)
     pre.set_defaults(func=cmd_preflight)
 
+    pack = sub.add_parser("install-pack")
+    pack.add_argument("--pack", required=True, help="directory containing the extracted data/ folder")
+    pack.set_defaults(func=cmd_install_pack)
+
+    strip_metadata = sub.add_parser("strip-metadata", help="remove CVAT metadata from the four submission XMLs")
+    strip_metadata.add_argument("--root", default=".")
+    strip_metadata.set_defaults(func=cmd_strip_metadata)
+
+    verify = sub.add_parser("verify-submission")
+    verify.add_argument("--root", default=".")
+    verify.add_argument("--config", default="config/lab.yaml")
+    verify.set_defaults(func=cmd_verify_submission)
+
     schema = sub.add_parser("schema")
     schema_sub = schema.add_subparsers(dest="schema_cmd", required=True)
     val = schema_sub.add_parser("validate")
@@ -257,7 +296,7 @@ def main(argv: list[str] | None = None) -> int:
     except FileNotFoundError as exc:
         print(f"missing input: {exc}", file=sys.stderr)
         return 3
-    except (ValueError, KeyError, json.JSONDecodeError, yaml.YAMLError) as exc:
+    except (ValueError, KeyError, ParseError, DefusedXmlException, yaml.YAMLError) as exc:
         print(f"invalid input: {exc}", file=sys.stderr)
         return 2
 
