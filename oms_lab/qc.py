@@ -63,12 +63,17 @@ def check_boxes(boxes: list[dict], images: dict[str, dict], seat_map: dict, thre
                 issues.append(_issue("E_SCHEMA", "ERROR", box["image_uid"], uids, "missing can_review"))
             else:
                 try:
-                    parse_bool(flag)
+                    needs_review = parse_bool(flag)
                 except ValueError:
                     issues.append(_issue("E_SCHEMA", "ERROR", box["image_uid"], uids, f"bad can_review={flag!r}"))
                 else:
-                    if parse_bool(flag):
+                    if needs_review:
                         issues.append(_issue("R_PENDING", "REVIEW", box["image_uid"], uids, "can_review is set"))
+                    elif box.get("age") == "child":
+                        issues.append(_issue(
+                            "R_CHILD_REVIEW_FLAG", "REVIEW", box["image_uid"], uids,
+                            "Set can_review=true on a child box, or review the age label.",
+                        ))
             if seat in PERSON_SEATS and seat not in allowed:
                 issues.append(_issue(
                     "E_SEAT_LAYOUT", "ERROR", box["image_uid"], uids,

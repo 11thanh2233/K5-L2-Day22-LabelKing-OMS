@@ -14,7 +14,7 @@ from oms_lab.qc import check_boxes, check_poses
 
 
 PACK_MANIFEST = "qc/pack_manifest.jsonl"
-SUBMISSION_CONTRACT_VERSION = 2
+SUBMISSION_CONTRACT_VERSION = 3
 QC_FORM = "qc/qc_form.csv"
 AFTER_OMS = "exports/after/oms.xml"
 AFTER_POSE = "exports/after/pose.xml"

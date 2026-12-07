@@ -21,6 +21,8 @@ OMS và pose là hai file XML, CVAT for images 1.1. `oms.xml` chứa box của c
 
 ## Lấy ảnh của lớp
 
+Chạy các lệnh từ gốc fork trong terminal dùng `.venv` theo [hướng dẫn setup](README.md#cài-và-kiểm-tra).
+
 Ca sáng dùng `class-a-student.zip`, ca chiều dùng `class-b-student.zip`. Giải nén ngoài fork. Từ thư mục clone, thay đường dẫn sau bằng thư mục giải nén chứa `data/` rồi chạy lệnh:
 
 ```text
@@ -58,7 +60,7 @@ Prelabel cố ý có lỗi. Sửa theo ảnh và guideline, không nộp lại n
 
 ## Tạo task CVAT
 
-1. Dùng CVAT do lớp cấp. Tạo hai task ảnh riêng cho nhóm, chẳng hạn `Nhom01-OMS` và `Nhom01-Pose`. Chọn trực tiếp các tệp JPEG cần dùng khi tạo task. Task OMS lấy 20 ảnh bài làm. Task Pose lấy 8 ảnh tại mục [Pose](#pose).
+1. Dùng CVAT do lớp cấp. Tạo hai task ảnh riêng cho nhóm, chẳng hạn `Nhom01-OMS` và `Nhom01-Pose`. Chọn trực tiếp các JPEG gốc từ gói đã cài và giữ nguyên kích thước ảnh. Task OMS lấy 20 ảnh bài làm. Task Pose lấy 8 ảnh tại mục [Pose](#pose).
 2. Ở task OMS, mở **Labels → Raw**, dán nội dung [cvat_oms_labels.json](config/cvat_oms_labels.json) rồi chọn **Done**. Làm tương tự với [cvat_pose_labels.json](config/cvat_pose_labels.json) cho task Pose. Thực hiện trước khi tạo task.
 3. Tại task OMS, dùng **Actions → Upload annotations** với định dạng **CVAT 1.1** và tệp `data/prelabels/work_noisy.xml`. Mở một ảnh trong nhóm `w11`–`w20` để xác nhận box và thuộc tính hiện đúng trước khi gán tiếp. Task Pose bắt đầu với ảnh trống.
 4. Gán bằng **Shape**. Sau lần gán đầu và sau khi review, lưu rồi chọn **Actions → Export task dataset → CVAT for images 1.1**. Tắt **Save images** nếu hiện tùy chọn. Lấy `annotations.xml` từ ZIP và lưu đúng tên `oms.xml` hoặc `pose.xml` trong `exports/before/` hoặc `exports/after/`. [Hướng dẫn export của CVAT](https://docs.cvat.ai/docs/dataset_management/export-datasets/)
@@ -87,6 +89,8 @@ python -m oms_lab compare --before reports/before --after reports/after --out re
 ```
 
 `check` trả exit 5 nếu còn ERROR và có cờ `--fail-on-confirmed-errors`. REVIEW không tự là lỗi. Hai người lớn cùng ghế là REVIEW; người lớn bế trẻ cũng là REVIEW và có thể bỏ qua nếu ảnh đúng như vậy.
+
+Nếu có `R_CHILD_REVIEW_FLAG`, mở ảnh và kiểm lại nhãn tuổi. Với box xác nhận là trẻ, bật `can_review` trước khi xuất bản cuối.
 
 Khi viết quyết định Release, Hold hoặc Rework, đối chiếu ảnh và ghi bằng chứng trong phiếu QC cùng review log. Coach tính tỷ lệ lỗi box theo gold riêng của ca. [Cách quyết định và tính điểm](RUBRIC.md#release-hold-và-rework)
 

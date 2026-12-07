@@ -29,7 +29,7 @@ Seat là chỗ hông đặt lên bệ ghế, không phải chỗ đầu hay tay.
 - Box ôm phần nhìn thấy, không vẽ nốt phần khuất.
 - Hai `person` cùng seat: báo review. Người lớn bế trẻ là ngoại lệ hợp lệ (hai person, cùng seat, trẻ là `child`), không xóa box.
 - `child_seat` và `person` cùng seat là bình thường.
-- `age=child` khi có căn cứ đó là trẻ (trong lab: người nhỏ trên ghế trẻ / ghế sơ sinh). Bật `can_review`. Không đoán tuổi bằng pixel.
+- `age=child` khi có căn cứ đó là trẻ (trong lab: người nhỏ trên ghế trẻ / ghế sơ sinh). Bật `can_review`. Nếu cờ đang tắt, checker báo `R_CHILD_REVIEW_FLAG` để nhóm xem lại nhãn tuổi và cờ review. Không đoán tuổi bằng pixel.
 - Búp bê không phải `person`. Bộ ảnh này là người render, không dùng búp bê làm trẻ.
 - `belt=fastened` chỉ khi thấy dây chéo vai–hông. Không thấy dây ở vùng quan sát được: `not_fastened`. Thiếu bằng chứng: `unknown`. Dây bị che không được gọi là fastened chỉ vì box người có `occluded`.
 - Item cạnh ngắn dưới 20 px thì đưa review, không dùng ngưỡng đó để bỏ người.

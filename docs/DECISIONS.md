@@ -35,7 +35,7 @@ Các mốc 3–4 giờ giả định nhóm gán OMS, pose và lượt gán độ
 - Giữ đúng tên lớp và enum của slide: `person`, `child_seat`, `item`, seat, age, belt, `can_review`.
 - Không thêm giá trị `unknown` cho seat. Ghế không có trên xe là `not_present` trong seat map, gán mã đó ra `E_SEAT_LAYOUT`.
 - `can_review` thiếu trong XML là missing (`E_SCHEMA`). Chuỗi `false` parse thành false.
-- Checker nền giao cho học viên: `E_SCHEMA`, `E_BBOX`, `E_SEAT_LAYOUT`, `R_DUP_SEAT`, `R_CHILD_DRIVER`, `R_BELT_OCC`, `R_PENDING`, `R_SMALL_ITEM`, `E_POSE_IDS`, `R_SCOPE`. Không giao detector bỏ sót trẻ dựa trên ảnh. Việc đó nằm ở gold của coach.
+- Checker nền giao cho học viên: `E_SCHEMA`, `E_BBOX`, `E_SEAT_LAYOUT`, `R_DUP_SEAT`, `R_CHILD_DRIVER`, `R_CHILD_REVIEW_FLAG`, `R_BELT_OCC`, `R_PENDING`, `R_SMALL_ITEM`, `E_POSE_IDS`, `R_SCOPE`. Không giao detector bỏ sót trẻ dựa trên ảnh. Việc đó nằm ở gold của coach.
 - Ngưỡng IoU: cạnh ngắn gold `< 20` không chấm; `[20, 50)` cần IoU ≥ 0.70; `≥ 50` cần ≥ 0.85. Ghép box bằng greedy, hòa theo annotation id, ngưỡng ghép 0.5, ghép xuyên class khi IoU đủ để một vật bị gán nhầm class chỉ tính một đơn vị.
 - Dùng [rubric](../RUBRIC.md#release-hold-và-rework) để đối chiếu các ngưỡng và trường hợp trẻ bị gán nhầm.
 

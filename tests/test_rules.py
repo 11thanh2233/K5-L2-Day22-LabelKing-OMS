@@ -102,6 +102,12 @@ def test_t06_empty_child_seat_is_not_a_missing_child():
     assert "R_CHILD_SEAT_OCC" not in ids(found)
 
 
+def test_child_review_flag_is_a_warning_when_false():
+    findings = rules([person(age="child", can_review="false")])
+    assert [(item["rule_id"], item["severity"]) for item in findings] == [("R_CHILD_REVIEW_FLAG", "REVIEW")]
+    assert "R_CHILD_REVIEW_FLAG" not in ids(rules([person(age="child", can_review=True), person()]))
+
+
 def test_t09_child_on_s1_is_review_when_seat_exists():
     seat_map = json.loads(json.dumps(SEAT))
     seat_map["seats"]["S1"] = "observable"

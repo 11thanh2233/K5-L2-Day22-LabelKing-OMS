@@ -15,6 +15,8 @@ Grader tính C2 bằng `30 × (n − n_bad) / n`, làm tròn đến hai chữ s�
 
 Ngưỡng IoU để ghép cặp là 0,50. Với cặp đã ghép, box gold có cạnh ngắn từ 20 đến dưới 50 pixel cần IoU ≥ 0,70. Từ 50 pixel trở lên cần IoU ≥ 0,85. Dưới 20 pixel áp dụng kiểm tra lớp và thuộc tính. `belt` và `can_review` phải đúng schema. Coach duyệt bằng chứng dây an toàn trong phiếu QC vì gold chưa có nhãn belt đã xác nhận.
 
+Hồ sơ có kích thước ảnh trong XML lệch manifest cần xuất lại trước khi tính C2. Checker báo `R_CHILD_REVIEW_FLAG` nếu box trẻ chưa bật `can_review`. Coach duyệt cờ này và bằng chứng xác định tuổi trong C4.
+
 ## Release, Hold và Rework
 
 Trong báo cáo, nhóm đề xuất quyết định dựa trên ảnh, hai bản gán độc lập, phiếu QC và review log. Dùng số `ERROR` của checker để tìm lỗi định dạng và schema cần sửa.
