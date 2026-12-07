@@ -6,7 +6,7 @@
 | C2 — Box và thuộc tính OMS | 30 | Bản OMS cuối qua schema và được đối chiếu với gold của ca |
 | C3 — Pose 17 trên 8 ảnh | 25 | Người đủ scope có skeleton, pose đúng phía ảnh, ghi rõ điểm ngoài khung và ca chưa đủ căn cứ |
 | C4 — QC 4 và review | 25 | Tám mục QC có bằng chứng, review log, bản trước/sau và quyết định có lý do |
-| C5 — Báo cáo và lệnh chạy lại | 10 | `TEAM.md`, báo cáo nhóm, báo cáo thành viên và các lệnh có thể chạy lại |
+| C5 — Báo cáo và lệnh chạy lại | 10 | `TEAM.md`, đủ bốn mục trong [mẫu báo cáo nhóm](report/team/group_report.md), báo cáo thành viên và các lệnh có thể chạy lại |
 | **Tổng điểm chính** | **100** | |
 
 ## Tính điểm OMS
@@ -21,11 +21,11 @@ Hồ sơ có kích thước ảnh trong XML lệch manifest cần xuất lại t
 
 Trong báo cáo, nhóm đề xuất quyết định dựa trên ảnh, hai bản gán độc lập, phiếu QC và review log. Dùng số `ERROR` của checker để tìm lỗi định dạng và schema cần sửa.
 
-Coach tính `n_bad/n` bằng cách đối chiếu bản OMS cuối với gold riêng của từng ca. Trường `decision` trong kết quả chấm tự động áp dụng cho box.
+Coach tính `n_bad/n` bằng cách đối chiếu bản OMS cuối với gold riêng của từng ca. Trường `decision` trong kết quả chấm tự động áp dụng cho box. Grader xét theo thứ tự dưới đây và dừng ở quyết định đầu tiên thỏa điều kiện.
 
-- **Rework** khi tỷ lệ lỗi trên 10%, có từ 3 đơn vị cùng kiểu lỗi hoặc trẻ trong gold bị bỏ sót hay gán sai thành người lớn hoặc lớp khác.
-- **Hold** khi chưa đến mức Rework và tỷ lệ lỗi trên 5% đến 10% hoặc một thuộc tính được chấm dưới 98%.
-- **Release** khi chưa đến mức Rework, tỷ lệ lỗi box ≤ 5% và các thuộc tính được chấm đạt ≥ 98%.
+1. **Rework** nếu tỷ lệ lỗi trên 10%, có từ 3 đơn vị cùng kiểu lỗi hoặc trẻ trong gold bị bỏ sót hay gán sai thành người lớn hoặc lớp khác.
+2. **Hold** nếu tỷ lệ lỗi trên 5% đến 10% hoặc có ít nhất một thuộc tính được chấm dưới 98%.
+3. **Release** nếu tỷ lệ lỗi box ≤ 5% và các thuộc tính được chấm đạt ≥ 98%.
 
 Coach chấm C1, C3, C4 và C5 từ hồ sơ của nhóm. Khi duyệt bàn giao, Coach kiểm nội dung phiếu QC, review log và pose. Dù box đạt Release, hồ sơ thiếu bằng chứng vẫn cần Hold cho tới khi nhóm bổ sung. Nếu một người trong ảnh pose chưa đủ scope, ghi nguyên nhân và bằng chứng để Coach đối chiếu.
 

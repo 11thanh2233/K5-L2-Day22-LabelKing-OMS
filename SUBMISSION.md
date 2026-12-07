@@ -24,7 +24,9 @@ report/team/<MSSV>_<HoTen>.md
 src/                            # mã bonus nếu làm
 ```
 
-Điền [TEAM.md](TEAM.md) và [báo cáo nhóm](report/team/group_report.md). Mỗi thành viên sao chép [mẫu cá nhân](report/team/MSSV_HoTen.md), đổi tên theo MSSV và họ tên không dấu, không có khoảng trắng. Có thể viết liền tên hoặc dùng dấu gạch dưới giữa các phần tên, ví dụ `2A20260000_NguyenVanAn.md` hoặc `2A20260000_Nguyen_Van_An.md`. Giữ cùng MSSV giữa `TEAM.md` và tên tệp.
+Giữ các tệp demo và calibration đã có trong starter. Chỉ đặt XML của ảnh bài làm vào `exports/`. Giữ JPEG của gói lớp và mọi tệp gán nhãn demo hoặc calibration làm thêm trên máy.
+
+Điền [TEAM.md](TEAM.md) và đủ bốn mục trong [mẫu báo cáo nhóm](report/team/group_report.md). Mỗi thành viên sao chép [mẫu cá nhân](report/team/MSSV_HoTen.md), đổi tên theo MSSV và họ tên không dấu, không có khoảng trắng. Có thể viết liền tên hoặc dùng dấu gạch dưới giữa các phần tên, ví dụ `2A20260000_NguyenVanAn.md` hoặc `2A20260000_Nguyen_Van_An.md`. Giữ cùng MSSV giữa `TEAM.md` và tên tệp.
 
 Sao chép [mẫu phiếu QC](data/templates/qc_form.csv), trả lời đủ 8 mục bằng `yes`, `no` hoặc `N/A` kèm bằng chứng và người kiểm. Lưu hai tệp ở dạng CSV UTF-8. Checker đọc dấu phẩy hoặc dấu chấm phẩy theo dòng tiêu đề. Giữ nguyên tên và thứ tự các cột trong mẫu.
 

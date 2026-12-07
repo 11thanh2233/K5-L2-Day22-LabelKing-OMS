@@ -5,8 +5,8 @@ Các mốc tính từ lúc nhóm bắt đầu làm bài. Xem [trình tự thao t
 ## CP1 — Setup và calibration, 0–45 phút
 
 - **Mục tiêu** · Thống nhất seat map, nhãn và trường hợp cần review.
-- **Cần làm** · Fork, tạo môi trường, cài đúng gói ca và tạo hai task CVAT. Gán thử 4 ảnh calibration.
-- **Sản phẩm** · Task OMS có prelabel và 4 job. Task Pose có 8 ảnh đúng phạm vi, chia thành 2 job.
+- **Cần làm** · Fork, tạo môi trường và cài đúng gói ca. Xem 4 ảnh [calibration](STUDENT_LAB.md#calibration-không-nộp), ghi nháp nhận định và đối chiếu guideline. Tạo hai task CVAT cho ảnh bài làm.
+- **Sản phẩm** · Ghi chú calibration dùng trong nhóm. Task OMS có prelabel và 4 job. Task Pose có 8 ảnh đúng phạm vi, chia thành 2 job.
 - **Tự kiểm** · Chạy preflight, kiểm tiền tố ảnh đúng ca, mở ảnh số 11 để kiểm prelabel và thử quyền sửa job, quyền export task.
 
 ## CP2 — Gán lần đầu, 45–150 phút

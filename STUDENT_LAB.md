@@ -8,13 +8,13 @@ Một thành viên [fork repo đề](https://github.com/VinUni-AI20k/K5-L23-Day2
 
 ## Việc cần nộp
 
-Nộp XML nhãn của 20 ảnh bài làm. Ca sáng có tên ảnh `d22_wa01.jpg`–`d22_wa20.jpg`, ca chiều dùng `d22_wb01.jpg`–`d22_wb20.jpg`. Giữ JPEG, demo và calibration ngoài bài nộp.
+Nộp XML nhãn của 20 ảnh bài làm. Ca sáng có tên ảnh `d22_wa01.jpg`–`d22_wa20.jpg`, ca chiều dùng `d22_wb01.jpg`–`d22_wb20.jpg`. Giữ các tệp demo và calibration đã có trong starter. Chỉ thêm sản phẩm của phần bài làm vào fork, giữ JPEG của gói lớp và mọi tệp calibration làm thêm trên máy.
 
 1. `exports/before/oms.xml` và `exports/before/pose.xml` — export sau lần gán đầu, trước khi reviewer sửa.
 2. `exports/after/oms.xml` và `exports/after/pose.xml` — export sau khi đã sửa theo review.
 3. `qc/qc_form.csv` — 8 câu QC 4, người kiểm, bằng chứng. Mẫu: `data/templates/qc_form.csv`.
 4. `qc/review_log.csv` — từng vấn đề, người kiểm, lý do và trạng thái theo [hướng dẫn nộp](SUBMISSION.md#tệp-cần-có-trong-fork).
-5. `report/team/group_report.md` — 3 đến 5 trang gồm seat map, ca khó, before/after, quyết định Release/Hold/Rework và lệnh chạy lại.
+5. `report/team/group_report.md` — điền đủ bốn mục trong [mẫu báo cáo nhóm](report/team/group_report.md), kèm bằng chứng và lệnh chạy lại.
 6. `TEAM.md`, báo cáo từng thành viên và `qc/pack_manifest.jsonl`. Xem [cây bài nộp](SUBMISSION.md#tệp-cần-có-trong-fork).
 
 OMS và pose là hai file XML, CVAT for images 1.1. `oms.xml` chứa box của cả 20 ảnh. `pose.xml` chỉ chứa 8 ảnh có `pose_required=true`. `work_noisy.xml` là nhãn khởi tạo để sửa, không phải bản nộp.
@@ -50,7 +50,7 @@ Gán pose độc lập lần hai trên `w08`, `w13` và `w20`.
 
 Prelabel cố ý có lỗi. Sửa theo ảnh và guideline, không nộp lại nguyên file đó. Không suy ghế từ vị trí x nếu seat map không cho.
 
-Ảnh demo `d22_d01`–`d22_d06` dùng trên lớp, không nằm trong bài nộp.
+Ảnh demo `d22_d01`–`d22_d06` có sẵn trong starter và chỉ dùng để minh họa trên lớp.
 
 ## Gợi ý chia việc (nhóm 5)
 
@@ -101,7 +101,7 @@ Khi viết quyết định Release, Hold hoặc Rework, đối chiếu ảnh và
 
 ## Calibration (không nộp)
 
-Mở 4 ảnh `d22_c0*`. Với mỗi ảnh, ghi nháp: có những lớp nào, seat nào hợp lệ, belt để gì, có phải ghế trống hay không. Đối chiếu guideline. Lời giải không có trong repo này.
+Mở 4 ảnh `d22_c0*` từ starter. Với mỗi ảnh, ghi nháp các lớp quan sát được, mã ghế hợp lệ, nhãn belt và ghế trống nếu có. Đối chiếu guideline, rồi áp dụng các quy ước đó khi gán ảnh bài làm trong CVAT. Giữ ghi chú calibration để nhóm tham khảo.
 
 ## Pose
 
