@@ -88,6 +88,8 @@ python -m oms_lab compare --before reports/before --after reports/after --out re
 
 `check` trả exit 5 nếu còn ERROR và có cờ `--fail-on-confirmed-errors`. REVIEW không tự là lỗi. Hai người lớn cùng ghế là REVIEW; người lớn bế trẻ cũng là REVIEW và có thể bỏ qua nếu ảnh đúng như vậy.
 
+Khi viết quyết định Release, Hold hoặc Rework, đối chiếu ảnh và ghi bằng chứng trong phiếu QC cùng review log. Coach tính tỷ lệ lỗi box theo gold riêng của ca. [Cách quyết định và tính điểm](RUBRIC.md#release-hold-và-rework)
+
 `scripts/kiem_oms.py` minh họa kiểm dữ liệu COCO. Bài nộp dùng CVAT XML theo [SUBMISSION.md](SUBMISSION.md).
 
 ## Calibration (không nộp)

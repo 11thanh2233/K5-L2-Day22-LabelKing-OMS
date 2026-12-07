@@ -17,6 +17,10 @@ Ngưỡng IoU để ghép cặp là 0,50. Với cặp đã ghép, box gold có c
 
 ## Release, Hold và Rework
 
+Trong báo cáo, nhóm đề xuất quyết định dựa trên ảnh, hai bản gán độc lập, phiếu QC và review log. Dùng số `ERROR` của checker để tìm lỗi định dạng và schema cần sửa.
+
+Coach tính `n_bad/n` bằng cách đối chiếu bản OMS cuối với gold riêng của từng ca. Quyết định tự động cho box áp dụng các ngưỡng sau. Coach xem thêm bằng chứng QC và pose để hoàn tất đánh giá bàn giao.
+
 - **Release** khi tỷ lệ lỗi box ≤ 5%, các thuộc tính được chấm đạt ≥ 98% và đủ các điều kiện review.
 - **Hold** khi tỷ lệ lỗi trên 5% đến 10%, một thuộc tính được chấm dưới 98% hoặc thiếu bằng chứng.
 - **Rework** khi tỷ lệ lỗi trên 10%, có từ 3 đơn vị cùng kiểu lỗi hoặc trẻ trong gold bị bỏ sót hay gán sai thành người lớn hoặc lớp khác.

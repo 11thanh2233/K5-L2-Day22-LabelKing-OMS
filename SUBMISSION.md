@@ -24,7 +24,7 @@ report/team/<MSSV>_<HoTen>.md
 src/                            # mã bonus nếu làm
 ```
 
-Điền [TEAM.md](TEAM.md) và [báo cáo nhóm](report/team/group_report.md). Mỗi thành viên sao chép [mẫu cá nhân](report/team/MSSV_HoTen.md), đổi tên theo MSSV và họ tên không dấu rồi ghi việc đã làm và phần đã kiểm chéo. Ví dụ `report/team/2A20260000_NguyenVanAn.md`. Giữ cùng MSSV giữa `TEAM.md` và tên tệp.
+Điền [TEAM.md](TEAM.md) và [báo cáo nhóm](report/team/group_report.md). Mỗi thành viên sao chép [mẫu cá nhân](report/team/MSSV_HoTen.md), đổi tên theo MSSV và họ tên không dấu, không có khoảng trắng. Có thể viết liền tên hoặc dùng dấu gạch dưới giữa các phần tên, ví dụ `2A20260000_NguyenVanAn.md` hoặc `2A20260000_Nguyen_Van_An.md`. Giữ cùng MSSV giữa `TEAM.md` và tên tệp.
 
 Sao chép [mẫu phiếu QC](data/templates/qc_form.csv), trả lời đủ 8 mục bằng `yes`, `no` hoặc `N/A` kèm bằng chứng và người kiểm. Dùng [mẫu review log](data/templates/review_log.csv) để ghi từng bất đồng hoặc vấn đề và cách xử lý. Giữ nguyên `qc/pack_manifest.jsonl` do lệnh cài gói tạo.
 
@@ -32,7 +32,7 @@ Sao chép [mẫu phiếu QC](data/templates/qc_form.csv), trả lời đủ 8 m�
 
 1. Chạy [lệnh tự kiểm](STUDENT_LAB.md#lệnh-tự-kiểm). Xác nhận cả hai bản OMS có 20 ảnh và hai bản Pose có 8 ảnh đúng phạm vi. Dùng bằng chứng trong báo cáo để giải thích những mục REVIEW còn lại.
 2. Nếu phần `<meta>` trong XML chứa email, thông tin tài khoản hoặc URL nội bộ, bỏ khối `<meta>…</meta>` khỏi bản nộp public. Giữ thẻ `<annotations>` và mọi thẻ `<image>`. Chạy lại checker sau khi sửa.
-3. Chạy `python -m oms_lab verify-submission` từ gốc fork. Lệnh kiểm bốn XML, manifest, tám câu QC, báo cáo khớp MSSV trong `TEAM.md` và schema của bản cuối. Đối chiếu từng người đủ scope với pose và kiểm bằng chứng bằng mắt.
+3. Chạy `python -m oms_lab verify-submission` từ gốc fork. Lệnh kiểm bốn XML, manifest, tám câu QC, báo cáo khớp MSSV trong `TEAM.md` và schema của bản cuối. Mỗi skeleton bản cuối cần nhãn `person` và box `person` cùng ảnh, cùng ghế. Đối chiếu độ đầy đủ của pose và bằng chứng bằng mắt.
 4. Kiểm `git status --short`, stage các tệp cần nộp rồi chạy `git diff --cached --name-only` trước khi commit và push. Giữ ảnh lớp, gói ZIP, prelabel và thông tin đăng nhập trên máy lab.
 5. Tại commit nộp cuối, chạy `git tag day22-submission` và `git push origin day22-submission`. Mở fork trong cửa sổ riêng tư để xác nhận người chấm thấy tag và đủ tệp. Mỗi thành viên nộp cùng URL fork public tại mục Day 22 trên LMS. Nếu LMS yêu cầu SHA, lấy bằng `git rev-parse day22-submission`.
 

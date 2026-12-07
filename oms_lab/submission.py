@@ -14,12 +14,13 @@ from oms_lab.qc import check_boxes, check_poses
 
 
 PACK_MANIFEST = "qc/pack_manifest.jsonl"
+SUBMISSION_CONTRACT_VERSION = 2
 QC_FORM = "qc/qc_form.csv"
 AFTER_OMS = "exports/after/oms.xml"
 AFTER_POSE = "exports/after/pose.xml"
 EXPORTS = (AFTER_OMS, AFTER_POSE, "exports/before/oms.xml", "exports/before/pose.xml")
 REQUIRED_FILES = (*EXPORTS, PACK_MANIFEST, QC_FORM, "qc/review_log.csv", "TEAM.md", "report/team/group_report.md")
-INDIVIDUAL_REPORT = re.compile(r"report/team/([A-Za-z0-9]+)_[A-Za-z0-9]+\.md")
+INDIVIDUAL_REPORT = re.compile(r"report/team/[A-Za-z0-9]+_[A-Za-z0-9]+(?:_[A-Za-z0-9]+)*\.md")
 
 
 def is_individual_report(path: str) -> bool:
@@ -118,9 +119,17 @@ def validate_submission(
             final_boxes = payload["boxes"]
             issues = check_boxes(final_boxes, images, seat_map, thresholds)
         elif name == AFTER_POSE:
+            person_seats = {(box["image_uid"], box["seat"]) for box in final_boxes if box["label"] == "person"}
             for skeleton in payload["poses"]:
-                if seat_map["seats"].get(skeleton["seat"]) != "observable":
-                    raise ValueError(f"{name}: invalid pose seat on {skeleton['annotation_uid']}")
+                image_uid = skeleton["image_uid"]
+                seat = skeleton["seat"]
+                context = f"{name}: {images[image_uid]['file_name']} ({skeleton['annotation_uid']})"
+                if skeleton["label"] != "person":
+                    raise ValueError(f"{context}: pose label must be person")
+                if seat_map["seats"].get(seat) != "observable":
+                    raise ValueError(f"{context}: invalid pose seat {seat!r}")
+                if (image_uid, seat) not in person_seats:
+                    raise ValueError(f"{context}: no person box at seat {seat} in final OMS")
             issues = check_poses(payload["poses"], images)
         else:
             continue

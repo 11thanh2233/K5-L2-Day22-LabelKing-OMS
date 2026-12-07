@@ -1,6 +1,6 @@
 # Báo cáo cá nhân Day 22 OMS
 
-Sao chép mẫu này và đổi tên thành `<MSSV>_<HoTen>.md`.
+Sao chép mẫu này và đổi tên thành `<MSSV>_<HoTen>.md`. Viết họ tên không dấu, không có khoảng trắng. Có thể viết liền như `NguyenVanAn` hoặc ngăn từng phần bằng dấu gạch dưới như `Nguyen_Van_An`.
 
 ## Phần việc phụ trách
 
