@@ -57,4 +57,5 @@ Repo có 6 ảnh demo và 4 ảnh calibration. Làm theo [Lấy ảnh của lớ
 
 ## Góp ý bài lab (30 giây)
 
-Form hiện có mục **L3 · Day22**. Nếu lớp LMS của bạn là L2, dùng mục góp ý do Coach hướng dẫn. [Mở form góp ý](https://docs.google.com/forms/d/e/1FAIpQLSd8Mh7YkGEn-hnaePgbli4KqJ8-rkzCrFOIjr3YyCcrDs1UHA/viewform)
+- Lớp L3: mở [form góp ý](https://docs.google.com/forms/d/e/1FAIpQLSd8Mh7YkGEn-hnaePgbli4KqJ8-rkzCrFOIjr3YyCcrDs1UHA/viewform) và chọn mục **L3 · Day22**.
+- Lớp L2: form chưa có mục cho L2, gửi góp ý vào kênh chat của lớp.
