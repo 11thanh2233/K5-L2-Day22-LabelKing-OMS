@@ -14,10 +14,10 @@ Plan gốc: 60 ảnh OMS + 18 pose, hoàn thiện trong 24 giờ. Buổi này th
 | Calibration | 4 | làm chung, khoảng 25 phút; lời giải chỉ ở repo coach |
 | Bài làm OMS | 20 mỗi lớp | 10 ảnh vẽ mới, 10 ảnh sửa prelabel có lỗi |
 | Pose 17 | 8 ảnh nằm trong 20 ảnh trên | `w01`, `w03`, `w04`, `w05`, `w08`, `w09`, `w13`, `w20` |
-| Gán độc lập lần 2 | 5 OMS, trong đó 3 pose | `w08`, `w11`, `w13`, `w15`, `w17` |
+| Gán độc lập lần 2 | 5 OMS và 3 pose | OMS gồm `w08`, `w11`, `w13`, `w15`, `w17`. Pose gồm `w08`, `w13`, `w20`. |
 | Hai lớp | 2 bộ, không giao ảnh | `class-a` và `class-b`. Gói gửi sinh viên không có gold |
 
-Ước lượng với 20 ảnh: đọc guideline 20 phút, calibration 25, OMS khoảng 170, pose 55, lần gán thứ hai 40, QC và báo cáo 40. Sát trần 4 giờ. Hai lớp nhận cùng dạng bài và tên file, khác từng khung hình, nên không chép đáp án cho nhau được.
+Các mốc 3–4 giờ giả định nhóm gán OMS, pose và lượt gán độc lập song song. Hai ca nhận ảnh khác nhau với cùng cách đặt tên file.
 
 ## Dữ liệu
 

@@ -154,6 +154,9 @@ def check_poses(poses: list[dict], images: dict[str, dict]) -> list[dict]:
 
 
 def check_dir(work: Path, seat_map: dict, thresholds: dict) -> dict:
+    for name in ("images.jsonl", "boxes.jsonl", "poses.jsonl"):
+        if not (work / name).is_file():
+            raise FileNotFoundError(work / name)
     images = {row["image_uid"]: row for row in read_jsonl(work / "images.jsonl")}
     boxes = read_jsonl(work / "boxes.jsonl")
     poses = read_jsonl(work / "poses.jsonl")

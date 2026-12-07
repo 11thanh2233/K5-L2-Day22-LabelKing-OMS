@@ -1,10 +1,13 @@
 # Day 22 — OMS annotation lab
 
-Repo học viên. Đáp án bài làm, calibration và chấm điểm nằm ở repo riêng `day22-oms-lab-coach`.
+Lab K5 L2–L3 về gán nhãn hệ thống giám sát người ngồi trong xe (OMS), làm theo nhóm 4–5 người. Ca sáng dùng `class-a`, ca chiều dùng `class-b`. Nhận gói từ Lab Coach của đúng ca.
+
+Bắt đầu bằng [fork và clone](STUDENT_LAB.md#bước-0--fork-và-clone). Nộp URL fork public của nhóm theo [hướng dẫn nộp bài](SUBMISSION.md#tên-repo-nộp).
 
 | Tài liệu | Việc |
 |---|---|
 | [STUDENT_LAB.md](STUDENT_LAB.md) | đề bài 3–4 giờ, nhóm 4–5 người |
+| [SUBMISSION.md](SUBMISSION.md) | tên repo, tệp cần nộp và kênh LMS |
 | [docs/GUIDELINE.md](docs/GUIDELINE.md) | lớp nhãn, seat map, pose, QC 4 |
 | [docs/DECISIONS.md](docs/DECISIONS.md) | chỗ thu nhỏ so với plan 60 ảnh, và chỗ gold không chấm |
 | [docs/DATA_USAGE.md](docs/DATA_USAGE.md) | SVIRO, CC BY-NC-SA 4.0 |
@@ -12,17 +15,20 @@ Repo học viên. Đáp án bài làm, calibration và chấm điểm nằm ở 
 
 ## Cài và kiểm tra
 
-Đã chạy trên conda env `ai-lab` (Python 3.12).
+Kiểm tra `git --version` và `python --version` trước khi tạo môi trường. Dùng Python 3.10 trở lên. Từ thư mục repo, tạo venv bằng `python -m venv .venv`. Trên PowerShell, chạy các lệnh dưới bằng `.\.venv\Scripts\python.exe` thay cho `python`. Trên macOS/Linux, chạy `source .venv/bin/activate` trước.
 
 ```bash
-conda activate ai-lab
 python -m pip install -r requirements.txt
 python -m pytest -q
 python -m oms_lab preflight --config config/lab.yaml
 ```
 
-CVAT không bắt buộc để chạy checker. Khi có server, điền `CVAT_URL` và token trong `.env` (không commit). Lab này chưa gọi API CVAT: trạng thái `OFFLINE_READY`.
+Checker chạy cục bộ. Dùng CVAT đã được lớp cấp để tạo và xuất bài gán nhãn. Xem [Tạo task CVAT](STUDENT_LAB.md#tạo-task-cvat).
 
 ## Ảnh
 
-Repo này có 6 ảnh demo và 4 ảnh calibration. 20 ảnh bài làm nằm trong zip giảng viên gửi cho từng lớp. Làm theo mục «Lấy ảnh của lớp» trong `STUDENT_LAB.md`. Không đè cả thư mục `data/`. Hai lớp không dùng chung zip.
+Repo có 6 ảnh demo và 4 ảnh calibration. Làm theo [Lấy ảnh của lớp](STUDENT_LAB.md#lấy-ảnh-của-lớp) để cài 20 ảnh bài làm của ca mình.
+
+## Góp ý bài lab (30 giây)
+
+Form hiện có mục **L3 · Day22**. Nếu lớp LMS của bạn là L2, dùng mục góp ý do Coach hướng dẫn. [Mở form góp ý](https://docs.google.com/forms/d/e/1FAIpQLSd8Mh7YkGEn-hnaePgbli4KqJ8-rkzCrFOIjr3YyCcrDs1UHA/viewform)
