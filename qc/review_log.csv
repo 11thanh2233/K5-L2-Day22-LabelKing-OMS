@@ -1,0 +1,30 @@
+image,issue,status,reason,reviewer
+d22_wa11.jpg,E_SEAT_LAYOUT (reports/noisy): person seat S1 trong prelabel,fixed,"Camera không thấy hàng trước, hông người nằm bên trái băng sau -> S3 (865da63d190cf090-b1)",Nguyễn Minh Hiếu
+d22_wa11.jpg,Prelabel thiếu người ngồi S5,fixed,"Người mặc áo xám cúi về phía cửa phải, hông ở ghế phải -> thêm person S5 adult (865da63d190cf090-b2); lượt 2 cũng có, IoU 0.97",Nguyễn Minh Hiếu
+d22_wa12.jpg,E_SCHEMA (reports/noisy): person S3 thiếu belt,fixed,"Người cúi gập, ảnh tối, không thấy dây -> belt=unknown (aa8c7f45444d6f79-b1)",Nguyễn Minh Hiếu
+d22_wa12.jpg,Prelabel gán person S5 cho một thùng carton,fixed,"Vật hình hộp trên ghế phải, không có đầu/tay -> item S5 (aa8c7f45444d6f79-b2)",Nguyễn Minh Hiếu
+d22_wa12.jpg,Mép phải box person S3 rộng hơn phần nhìn thấy (xbr 397),fixed,Tay áo kết thúc khoảng x=375 trên ảnh tăng sáng -> xbr 376,Trần Quang Nam
+d22_wa13.jpg,Prelabel thiếu trẻ ngồi trong ghế trẻ S3,fixed,"Thêm person S3 child (a227a59d85cedf62-b2), giữ child_seat S3 và item túi xách S5",Nguyễn Minh Hiếu
+d22_wa13.jpg,R_CHILD_REVIEW_FLAG (reports/before): box trẻ chưa bật can_review,fixed,"Trẻ trong ghế trẻ, lượt 2 bật can_review=true; bản cuối bật can_review",Trần Quang Nam
+d22_wa14.jpg,R_DUP_SEAT (reports/noisy): hai box person gần trùng nhau ở S3,fixed,Chỉ có một người; xóa box trùng và giữ 16596c5ce08d9d01-b1,Nguyễn Minh Hiếu
+d22_wa15.jpg,Bất đồng lượt 1/lượt 2: person S5 adult / child,fixed,"Người nhỏ ngồi trong ghế trẻ có tựa đầu -> child, can_review=true (74ee075b719f8332-b3). Lượt 1 giữ nguyên nhãn adult của prelabel",Trần Quang Nam
+d22_wa15.jpg,Lượt 2 có child_seat S5 mà lượt 1 không có,fixed,"Thấy vỏ ghế trẻ quanh trẻ từ y~207 tới đáy ảnh -> thêm child_seat S5 (74ee075b719f8332-b2)",Trần Quang Nam
+d22_wa15.jpg,Bất đồng belt person S3: not_fastened / unknown,ignored,"Dây ghế trái treo dọc cột C, không vắt qua váy -> giữ not_fastened theo guideline. Belt không có gold nên ghi lại để Coach đối chiếu",Trần Quang Nam
+d22_wa16.jpg,Prelabel có person S3 belt=fastened ở vùng ghế trống,fixed,"Tăng sáng vùng 155-386 x 315-529 chỉ thấy bóng tối trên ghế, không có người -> xóa box",Nguyễn Minh Hiếu
+d22_wa17.jpg,Lượt 2 có trẻ ngồi trong ghế trẻ S3 mà lượt 1 bỏ sót,fixed,"Trẻ áo xanh trong ghế trẻ trái -> thêm person S3 child, can_review=true (1de5b86e08166adf-b2). Lượt 1 chỉ sửa hai child_seat của prelabel",Trần Quang Nam
+d22_wa18.jpg,Prelabel thiếu sơ sinh trong ghế sơ sinh S3,fixed,"Thấy tay, chân trẻ trong ghế sơ sinh -> thêm person S3 child, can_review=true (a9386ad6dd959ee4-b2)",Nguyễn Minh Hiếu
+d22_wa19.jpg,Prelabel gán person S3 cho balo,fixed,"Balo hồng trên ghế trái, không có người -> item S3 (d040befb22eec86a-b1)",Nguyễn Minh Hiếu
+d22_wa19.jpg,E_SCHEMA (reports/noisy): person S5 thiếu belt,fixed,"Dây ghế phải treo ở cột C, không vắt qua người -> not_fastened (d040befb22eec86a-b2)",Nguyễn Minh Hiếu
+d22_wa20.jpg,Prelabel thiếu trẻ trong ghế trẻ S5,fixed,"Thêm person S5 child, can_review=true (693a2f20979fcd5f-b3); ghế sơ sinh S3 trống",Nguyễn Minh Hiếu
+d22_wa02.jpg,Lượt 1 để belt=unknown,fixed,"Dây ghế phải treo dọc cột C, người không cài -> not_fastened",Trần Quang Nam
+d22_wa09.jpg,Box person S5 chỉ ôm phần lưng (538 264 959 542),fixed,"Tay trái lộ ở x~520, chân jeans kéo xuống đáy ảnh -> 518 262 959 639",Trần Quang Nam
+d22_wa09.jpg,Vùng S3 rất tối có thể có người,ignored,"Tăng sáng + lọc nhiễu chỉ thấy viền ghế và bóng, không có đầu/tay rõ -> không gán. Nêu trong báo cáo là rủi ro",Trần Quang Nam
+d22_wa05.jpg,Sơ sinh trong ghế sơ sinh quay ngược; ảnh rất tối,confirmed,"Chỉ thấy chân và tất của trẻ, không thấy đầu -> giữ box child S3 + child_seat S3, can_review=true; không vẽ skeleton vì không có mốc đầu",Trần Quang Nam
+d22_wa04.jpg,R_PENDING: box trẻ đang bật can_review,confirmed,Trẻ trong ghế trẻ S3; giữ cờ để Coach duyệt nhãn tuổi,Trần Quang Nam
+d22_wa08.jpg,R_PENDING: box trẻ đang bật can_review,confirmed,Trẻ trong ghế trẻ S3; giữ cờ để Coach duyệt nhãn tuổi,Trần Quang Nam
+d22_wa18.jpg,R_PENDING: box trẻ đang bật can_review,confirmed,Sơ sinh trong ghế sơ sinh S3; giữ cờ để Coach duyệt,Trần Quang Nam
+d22_wa20.jpg,R_PENDING: box trẻ đang bật can_review,confirmed,Trẻ trong ghế trẻ S5; giữ cờ để Coach duyệt,Trần Quang Nam
+d22_wa08.jpg,Pose trẻ S3: lượt 1 đánh ID theo trái/phải giải phẫu,fixed,"src/double_pass.py báo nghi đảo ID (14 điểm lệch, lật còn 6). Đổi lại theo phía ảnh: ID chẵn ở bên phải ảnh (vai 6 ở x=334, vai 7 ở x=250)",Trần Quang Nam
+d22_wa08.jpg,Pose người lớn S5: hai gối occluded lệch quá 20 px giữa hai lượt,fixed,"Gối bị quần tối che; chọn vị trí giữa hai lượt theo đường đùi (14: 752,575; 15: 672,608), giữ occluded",Trần Quang Nam
+d22_wa03.jpg,R_SCOPE: person S3 cúi gập có mốc đầu nhưng dưới 6 điểm visible,confirmed,"Chỉ thấy gáy và tóc; vai, khuỷu bị tóc/lưng che. Giữ skeleton UNCERTAIN_SCOPE (4 visible, 7 occluded), giữ box OMS",Trần Quang Nam
+d22_wa09.jpg,Person S5 cúi sang cửa phải không đủ scope pose,confirmed,"Không thấy mặt/đầu rõ, chỉ thấy lưng áo tím và một cẳng tay -> không vẽ skeleton, box OMS giữ nguyên",Trần Quang Nam
